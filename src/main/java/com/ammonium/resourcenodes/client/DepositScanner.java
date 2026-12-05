@@ -1,7 +1,7 @@
 package com.ammonium.resourcenodes.client;
 
 import java.util.ArrayList;
-import java.util.EnumMap;
+import java.util.LinkedHashMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -59,7 +59,7 @@ public final class DepositScanner {
     }
 
     public static List<Deposit> findDeposits(ClientLevel level, BlockPos center, int radius) {
-        Map<NodeType, List<BlockPos>> nodesByType = new EnumMap<>(NodeType.class);
+        Map<NodeType, List<BlockPos>> nodesByType = new LinkedHashMap<>();
         long radiusSquared = (long) radius * radius;
         int minSectionY = SectionPos.blockToSectionCoord(center.getY() - radius);
         int maxSectionY = SectionPos.blockToSectionCoord(center.getY() + radius);

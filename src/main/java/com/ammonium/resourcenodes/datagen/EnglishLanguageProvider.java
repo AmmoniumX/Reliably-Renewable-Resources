@@ -15,10 +15,10 @@ class EnglishLanguageProvider extends LanguageProvider {
 
     @Override
     protected void addTranslations() {
-        for (NodeType type : NodeType.values()) {
+        for (NodeType type : NodeType.BUILTIN) {
             String typeName = NodeTypeData.of(type).displayName();
             for (NodeVariant variant : NodeVariant.values()) {
-                this.add(ResourceNodes.NODES.get(type, variant).get(), variantPrefix(variant) + typeName + " Node");
+                this.add(ResourceNodes.nodes().get(type, variant).get(), variantPrefix(variant) + typeName + " Node");
             }
         }
 

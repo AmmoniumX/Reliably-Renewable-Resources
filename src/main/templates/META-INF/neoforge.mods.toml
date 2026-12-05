@@ -93,3 +93,12 @@ Example mod description.
 # stop your mod loading on the server for example.
 #[features.${mod_id}]
 #openGLVersion="[3.2,)"
+
+# Optional: KubeJS scripts can add node types and change deposits (see com.ammonium.resourcenodes.compat.kubejs).
+# Loaded after KubeJS, so its startup scripts have run when the node blocks are registered.
+[[dependencies.${mod_id}]]
+    modId="kubejs"
+    type="optional"
+    versionRange="[26.1.2-8.0.8,)"
+    ordering="AFTER"
+    side="BOTH"

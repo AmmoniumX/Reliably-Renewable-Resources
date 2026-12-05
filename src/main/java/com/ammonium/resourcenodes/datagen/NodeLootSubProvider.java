@@ -30,22 +30,19 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 
 /**
  * Loot tables for every node. A full node drops what the vanilla ore drops without Silk Touch.
- * An inactive node drops between {@value #INACTIVE_MIN_MULTIPLIER}x the minimum and
- * {@value #INACTIVE_MAX_MULTIPLIER}x the maximum of that. Fortune applies to both.
+ * An inactive node drops between {@link ResourceNodeBlock#INACTIVE_MIN_DROP_MULTIPLIER}x the minimum
+ * and {@link ResourceNodeBlock#INACTIVE_MAX_DROP_MULTIPLIER}x the maximum of that. Fortune applies to both.
  */
 class NodeLootSubProvider extends BlockLootSubProvider {
-    private static final float INACTIVE_MIN_MULTIPLIER = 2.0F;
-    private static final float INACTIVE_MAX_MULTIPLIER = 4.0F;
-
     NodeLootSubProvider(HolderLookup.Provider registries) {
         super(Set.of(), FeatureFlags.REGISTRY.allFlags(), registries);
     }
 
     @Override
     protected void generate() {
-        for (NodeType type : NodeType.values()) {
+        for (NodeType type : NodeType.BUILTIN) {
             for (NodeVariant variant : NodeVariant.values()) {
-                Block block = ResourceNodes.NODES.get(type, variant).get();
+                Block block = ResourceNodes.nodes().get(type, variant).get();
                 this.add(block, this.createNodeDrops(block, NodeTypeData.of(type)));
             }
         }
@@ -53,7 +50,7 @@ class NodeLootSubProvider extends BlockLootSubProvider {
 
     private LootTable.Builder createNodeDrops(Block block, NodeTypeData data) {
         LootPoolSingletonContainer.Builder<?> inactive = this.dropEntry(block, data,
-                data.minCount() * INACTIVE_MIN_MULTIPLIER, data.maxCount() * INACTIVE_MAX_MULTIPLIER);
+                data.minCount() * ResourceNodeBlock.INACTIVE_MIN_DROP_MULTIPLIER, data.maxCount() * ResourceNodeBlock.INACTIVE_MAX_DROP_MULTIPLIER);
         inactive.when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
                 .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(ResourceNodeBlock.NODE_STATE, NodeState.INACTIVE)));
         LootPoolSingletonContainer.Builder<?> full = this.dropEntry(block, data, data.minCount(), data.maxCount());
@@ -75,6 +72,6 @@ class NodeLootSubProvider extends BlockLootSubProvider {
 
     @Override
     protected Iterable<Block> getKnownBlocks() {
-        return ResourceNodes.NODES.blocks().stream().<Block>map(DeferredBlock::get).toList();
+        return NodeType.BUILTIN.stream().flatMap(type -> ResourceNodes.nodes().blocks(type).stream()).<Block>map(DeferredBlock::get).toList();
     }
 }

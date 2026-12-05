@@ -3,6 +3,7 @@ package com.ammonium.resourcenodes.block;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -11,9 +12,12 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** Registers a node block and its item for every {@link NodeType} in every {@link NodeVariant}. */
+/**
+ * Registers a node block and its item for every {@link NodeType} in every {@link NodeVariant}.
+ * Created once all node types are known, see {@link com.ammonium.resourcenodes.ResourceNodes#nodes()}.
+ */
 public final class NodeBlocks {
-    private final Map<NodeType, Map<NodeVariant, DeferredBlock<ResourceNodeBlock>>> blocks = new EnumMap<>(NodeType.class);
+    private final Map<NodeType, Map<NodeVariant, DeferredBlock<ResourceNodeBlock>>> blocks = new LinkedHashMap<>();
     private final List<DeferredBlock<ResourceNodeBlock>> allBlocks = new ArrayList<>();
     private final List<DeferredItem<BlockItem>> allItems = new ArrayList<>();
 
@@ -40,7 +44,12 @@ public final class NodeBlocks {
         return this.blocks.get(type).get(variant);
     }
 
-    /** Every node block, grouped by type in {@link NodeType} order with variants in {@link NodeVariant} order. */
+    /** The type's node blocks, one per {@link NodeVariant}, in {@link NodeVariant} order. */
+    public List<DeferredBlock<ResourceNodeBlock>> blocks(NodeType type) {
+        return List.copyOf(this.blocks.get(type).values());
+    }
+
+    /** Every node block, grouped by type in {@link NodeType#values()} order with variants in {@link NodeVariant} order. */
     public List<DeferredBlock<ResourceNodeBlock>> blocks() {
         return Collections.unmodifiableList(this.allBlocks);
     }
