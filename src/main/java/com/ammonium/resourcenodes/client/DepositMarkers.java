@@ -25,7 +25,7 @@ import net.minecraft.world.waypoints.Waypoint;
  * expiry is pushed back, so rescanning never stacks duplicate markers.
  */
 public final class DepositMarkers {
-    private static final int SAME_DEPOSIT_DISTANCE = 6;
+    private static final int SAME_DEPOSIT_DISTANCE = 10;
 
     private static final List<Marker> MARKERS = new ArrayList<>();
     /** The level the current markers belong to. Markers are dropped when the player changes level. */

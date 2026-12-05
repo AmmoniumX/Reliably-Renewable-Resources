@@ -7,6 +7,7 @@ import com.mojang.logging.LogUtils;
 import com.ammonium.resourcenodes.block.NodeBlocks;
 import com.ammonium.resourcenodes.item.NodeActivatorItem;
 import com.ammonium.resourcenodes.item.ScannerToolItem;
+import com.ammonium.resourcenodes.worldgen.NodeBoulderFeature;
 import com.ammonium.resourcenodes.worldgen.NodePocketFeature;
 
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -53,6 +54,8 @@ public class ResourceNodes {
 
     // Clusters of inactive nodes in the rock, placed by world generation
     public static final DeferredHolder<Feature<?>, NodePocketFeature> NODE_POCKET = FEATURES.register("node_pocket", NodePocketFeature::new);
+    // Stone boulders on the surface with inactive nodes in their tops, placed by world generation
+    public static final DeferredHolder<Feature<?>, NodeBoulderFeature> NODE_BOULDER = FEATURES.register("node_boulder", NodeBoulderFeature::new);
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.

@@ -31,7 +31,7 @@ import net.minecraft.world.level.chunk.status.ChunkStatus;
  * same type within {@value #DEPOSIT_JOIN_DISTANCE} blocks of each other form one deposit.
  */
 public final class DepositScanner {
-    private static final int DEPOSIT_JOIN_DISTANCE = 6;
+    private static final int DEPOSIT_JOIN_DISTANCE = 10;
     private static final int TICKS_PER_SECOND = 20;
     private static final Predicate<BlockState> IS_NODE = state -> state.getBlock() instanceof ResourceNodeBlock;
 

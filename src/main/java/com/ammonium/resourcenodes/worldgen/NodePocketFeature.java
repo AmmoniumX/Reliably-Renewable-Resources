@@ -33,22 +33,20 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
  * Only stone and deepslate ore-replaceable blocks are ever changed. The pocket is not generated if
  * less than half of its shell is rock (for example when it would sit in the middle of a large cave).
  */
-public class NodePocketFeature extends Feature<NodePocketConfiguration> {
+public class NodePocketFeature extends Feature<NodeDepositConfiguration> {
     private static final double INTERIOR_WIDTH_RADIUS = 2.0;
     private static final double INTERIOR_HEIGHT_RADIUS = 1.5;
     private static final float MIN_SOLID_SHELL_FRACTION = 0.5F;
 
     private static final List<BlockPos> INTERIOR = createInterior();
     private static final List<BlockPos> SHELL = createShell(INTERIOR);
-    /** The most nodes a pocket can hold: one per shell block. */
-    public static final int MAX_NODES = SHELL.size();
 
     public NodePocketFeature() {
-        super(NodePocketConfiguration.CODEC);
+        super(NodeDepositConfiguration.CODEC);
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NodePocketConfiguration> context) {
+    public boolean place(FeaturePlaceContext<NodeDepositConfiguration> context) {
         WorldGenLevel level = context.level();
         BlockPos origin = context.origin();
         RandomSource random = context.random();
