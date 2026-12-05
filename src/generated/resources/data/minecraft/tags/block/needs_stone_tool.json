@@ -39,19 +39,19 @@
       "required": false
     },
     {
-      "id": "resourcenodes:thermal_lead_node",
-      "required": false
-    },
-    {
-      "id": "resourcenodes:deepslate_thermal_lead_node",
-      "required": false
-    },
-    {
       "id": "resourcenodes:mekanism_fluorite_node",
       "required": false
     },
     {
       "id": "resourcenodes:deepslate_mekanism_fluorite_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:immersiveengineering_aluminum_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:deepslate_immersiveengineering_aluminum_node",
       "required": false
     },
     {

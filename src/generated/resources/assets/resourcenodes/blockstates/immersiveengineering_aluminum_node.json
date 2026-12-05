@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "node_state=emptied": {
+      "model": "resourcenodes:block/empty_node"
+    },
+    "node_state=full": {
+      "model": "resourcenodes:block/immersiveengineering_aluminum_node"
+    },
+    "node_state=inactive": {
+      "model": "resourcenodes:block/immersiveengineering_aluminum_node"
+    }
+  }
+}

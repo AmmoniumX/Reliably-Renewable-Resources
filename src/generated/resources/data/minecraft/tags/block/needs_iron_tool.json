@@ -9,11 +9,35 @@
     "resourcenodes:diamond_node",
     "resourcenodes:deepslate_diamond_node",
     {
+      "id": "resourcenodes:thermal_lead_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:deepslate_thermal_lead_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:immersiveengineering_lead_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:deepslate_immersiveengineering_lead_node",
+      "required": false
+    },
+    {
       "id": "resourcenodes:mekanism_uranium_node",
       "required": false
     },
     {
       "id": "resourcenodes:deepslate_mekanism_uranium_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:immersiveengineering_uranium_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:deepslate_immersiveengineering_uranium_node",
       "required": false
     },
     {
@@ -25,11 +49,27 @@
       "required": false
     },
     {
+      "id": "resourcenodes:immersiveengineering_silver_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:deepslate_immersiveengineering_silver_node",
+      "required": false
+    },
+    {
       "id": "resourcenodes:thermal_nickel_node",
       "required": false
     },
     {
       "id": "resourcenodes:deepslate_thermal_nickel_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:immersiveengineering_nickel_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:deepslate_immersiveengineering_nickel_node",
       "required": false
     },
     {

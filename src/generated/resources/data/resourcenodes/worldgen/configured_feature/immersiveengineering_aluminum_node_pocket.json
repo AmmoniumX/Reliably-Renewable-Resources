@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "resourcenodes:node_type",
+      "node_type": "immersiveengineering_aluminum"
+    }
+  ],
+  "type": "resourcenodes:node_pocket",
+  "config": {
+    "node_count": {
+      "type": "minecraft:uniform",
+      "max_inclusive": 7,
+      "min_inclusive": 4
+    },
+    "node_type": "immersiveengineering_aluminum"
+  }
+}

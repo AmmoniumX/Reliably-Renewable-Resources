@@ -12,7 +12,7 @@ The two are separate because node blocks can only be registered while the game s
 deposits are world generation data that can differ between worlds. A node type does not need any
 deposits: one without them can still be obtained in other ways, such as crafting.
 
-Nodes for some other mods' ores (Mekanism, Thermal Foundation, Create) are added without scripts;
+Nodes for some other mods' ores (Mekanism, Thermal Foundation, Immersive Engineering, Create) are added without scripts;
 see [Nodes for other mods' ores](mod-compat.md).
 
 Clients joining a server need the same startup scripts as the server, as with any KubeJS-added block.

@@ -1,0 +1,10 @@
+{
+  "far_distance": 128,
+  "near_distance": 24,
+  "sprites": [
+    "resourcenodes:immersiveengineering_silver_node_0",
+    "resourcenodes:immersiveengineering_silver_node_1",
+    "resourcenodes:immersiveengineering_silver_node_2",
+    "resourcenodes:immersiveengineering_silver_node_3"
+  ]
+}

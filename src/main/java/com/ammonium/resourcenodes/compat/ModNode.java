@@ -55,10 +55,13 @@ public record ModNode(Mod mod, String ore, String displayName, int color, TagKey
      *
      * @param modId            the mod's id, checked with {@link ModList#isLoaded}
      * @param name             prefix of its node types' names
-     * @param textureNamespace namespace of the mod's ore textures, {@code <namespace>:block/<ore>_ore}
-     *                         and {@code <namespace>:block/deepslate_<ore>_ore}
+     * @param stoneTexture     its stone ore texture, with {@code %s} for the ore's name
+     * @param deepslateTexture its deepslate ore texture, with {@code %s} for the ore's name
      */
-    public record Mod(String modId, String name, String textureNamespace) {
+    public record Mod(String modId, String name, String stoneTexture, String deepslateTexture) {
+        Mod(String modId, String name, String namespace) {
+            this(modId, name, namespace + ":block/%s_ore", namespace + ":block/deepslate_%s_ore");
+        }
     }
 
     /** Settings of an underground pocket deposit, like {@code NodeSiteData}. */
@@ -69,36 +72,46 @@ public record ModNode(Mod mod, String ore, String displayName, int color, TagKey
     public record Boulder(int rarity, int minNodes, int maxNodes) {
     }
 
+    private static final TagKey<Block> STONE = BlockTags.NEEDS_STONE_TOOL;
+    private static final TagKey<Block> IRON = BlockTags.NEEDS_IRON_TOOL;
+
     private static final Mod MEKANISM = new Mod("mekanism", "mekanism", "mekanism");
     private static final Mod THERMAL = new Mod("thermal_foundation", "thermal", "thermal");
+    private static final Mod IMMERSIVE_ENGINEERING = new Mod("immersiveengineering", "immersiveengineering",
+            "immersiveengineering:block/metal/ore_%s", "immersiveengineering:block/metal/deepslate_ore_%s");
     private static final Mod CREATE = new Mod("create", "create", "create");
 
     private static final Pocket TIN_POCKET = new Pocket(32, -16, 96, 4, 7);
     private static final Pocket LEAD_POCKET = new Pocket(32, -40, 40, 3, 6);
+    private static final Pocket SILVER_POCKET = new Pocket(36, -58, 32, 3, 5);
+    private static final Pocket NICKEL_POCKET = new Pocket(36, -40, 40, 3, 5);
+    private static final Pocket URANIUM_POCKET = new Pocket(40, -58, 16, 2, 4);
     private static final Optional<Boulder> BOULDER = Optional.of(new Boulder(96, 4, 7));
+    private static final Optional<Boulder> NO_BOULDER = Optional.empty();
 
     /**
-     * Every supported ore, in order of preference among the mods that share one. Height ranges
-     * roughly follow where the mods generate the ore, and rarities follow the built-in deposits of
-     * similar ores.
+     * Every supported ore, in order of preference among the mods that share one (Mekanism, then
+     * Thermal Foundation, then Immersive Engineering). Height ranges roughly follow where the mods
+     * generate the ore, rarities follow the built-in deposits of similar ores, and drop counts and
+     * tool tiers follow the mods' own ores.
      */
     public static final List<ModNode> ALL = List.of(
-            new ModNode(MEKANISM, "osmium", "Osmium", 0xB8C7D5, raw("osmium"), 1.0F, 1.0F, BlockTags.NEEDS_STONE_TOOL,
-                    new Pocket(32, -24, 72, 3, 6), BOULDER),
-            new ModNode(MEKANISM, "tin", "Tin", 0xE7E1D3, raw("tin"), 1.0F, 1.0F, BlockTags.NEEDS_STONE_TOOL, TIN_POCKET, BOULDER),
-            new ModNode(THERMAL, "tin", "Tin", 0x9DC1BD, raw("tin"), 1.0F, 1.0F, BlockTags.NEEDS_STONE_TOOL, TIN_POCKET, BOULDER),
-            new ModNode(MEKANISM, "lead", "Lead", 0x5F6267, raw("lead"), 1.0F, 1.0F, BlockTags.NEEDS_STONE_TOOL, LEAD_POCKET, Optional.empty()),
-            new ModNode(THERMAL, "lead", "Lead", 0x617188, raw("lead"), 1.0F, 1.0F, BlockTags.NEEDS_STONE_TOOL, LEAD_POCKET, Optional.empty()),
-            new ModNode(MEKANISM, "uranium", "Uranium", 0x68BE5B, raw("uranium"), 1.0F, 1.0F, BlockTags.NEEDS_IRON_TOOL,
-                    new Pocket(40, -58, 16, 2, 4), Optional.empty()),
-            new ModNode(MEKANISM, "fluorite", "Fluorite", 0xBCCADB, common("gems/fluorite"), 2.0F, 4.0F, BlockTags.NEEDS_STONE_TOOL,
-                    new Pocket(32, -58, 24, 3, 5), Optional.empty()),
-            new ModNode(THERMAL, "silver", "Silver", 0xB3C3CA, raw("silver"), 1.0F, 1.0F, BlockTags.NEEDS_IRON_TOOL,
-                    new Pocket(36, -58, 32, 3, 5), Optional.empty()),
-            new ModNode(THERMAL, "nickel", "Nickel", 0xDACE97, raw("nickel"), 1.0F, 1.0F, BlockTags.NEEDS_IRON_TOOL,
-                    new Pocket(36, -40, 40, 3, 5), Optional.empty()),
-            new ModNode(CREATE, "zinc", "Zinc", 0xBDC8BA, raw("zinc"), 1.0F, 1.0F, BlockTags.NEEDS_STONE_TOOL,
-                    new Pocket(32, -24, 72, 4, 7), BOULDER));
+            new ModNode(MEKANISM, "osmium", "Osmium", 0xB8C7D5, raw("osmium"), 1.0F, 1.0F, STONE, new Pocket(32, -24, 72, 3, 6), BOULDER),
+            new ModNode(MEKANISM, "tin", "Tin", 0xE7E1D3, raw("tin"), 1.0F, 1.0F, STONE, TIN_POCKET, BOULDER),
+            new ModNode(THERMAL, "tin", "Tin", 0x9DC1BD, raw("tin"), 1.0F, 1.0F, STONE, TIN_POCKET, BOULDER),
+            new ModNode(MEKANISM, "lead", "Lead", 0x5F6267, raw("lead"), 1.0F, 1.0F, STONE, LEAD_POCKET, NO_BOULDER),
+            new ModNode(THERMAL, "lead", "Lead", 0x617188, raw("lead"), 1.0F, 1.0F, IRON, LEAD_POCKET, NO_BOULDER),
+            new ModNode(IMMERSIVE_ENGINEERING, "lead", "Lead", 0x4A4558, raw("lead"), 1.0F, 1.0F, IRON, LEAD_POCKET, NO_BOULDER),
+            new ModNode(MEKANISM, "uranium", "Uranium", 0x68BE5B, raw("uranium"), 1.0F, 1.0F, IRON, URANIUM_POCKET, NO_BOULDER),
+            new ModNode(IMMERSIVE_ENGINEERING, "uranium", "Uranium", 0x7F8043, raw("uranium"), 1.0F, 1.0F, IRON, URANIUM_POCKET, NO_BOULDER),
+            new ModNode(MEKANISM, "fluorite", "Fluorite", 0xBCCADB, gem("fluorite"), 2.0F, 4.0F, STONE, new Pocket(32, -58, 24, 3, 5), NO_BOULDER),
+            new ModNode(THERMAL, "silver", "Silver", 0xB3C3CA, raw("silver"), 1.0F, 1.0F, IRON, SILVER_POCKET, NO_BOULDER),
+            new ModNode(IMMERSIVE_ENGINEERING, "silver", "Silver", 0xB7C1C6, raw("silver"), 1.0F, 1.0F, IRON, SILVER_POCKET, NO_BOULDER),
+            new ModNode(THERMAL, "nickel", "Nickel", 0xDACE97, raw("nickel"), 1.0F, 1.0F, IRON, NICKEL_POCKET, NO_BOULDER),
+            new ModNode(IMMERSIVE_ENGINEERING, "nickel", "Nickel", 0x648E5A, raw("nickel"), 1.0F, 1.0F, IRON, NICKEL_POCKET, NO_BOULDER),
+            new ModNode(IMMERSIVE_ENGINEERING, "aluminum", "Aluminum", 0x73574A, raw("aluminum"), 1.0F, 1.0F, STONE,
+                    new Pocket(32, 40, 96, 4, 7), BOULDER),
+            new ModNode(CREATE, "zinc", "Zinc", 0xBDC8BA, raw("zinc"), 1.0F, 1.0F, STONE, new Pocket(32, -24, 72, 4, 7), BOULDER));
 
     /** The node type name, {@code <mod>_<ore>}. */
     public String name() {
@@ -132,11 +145,16 @@ public record ModNode(Mod mod, String ore, String displayName, int color, TagKey
 
     /** The mod's texture of the ore in the given variant. */
     public Identifier texture(NodeVariant variant) {
-        return Identifier.fromNamespaceAndPath(this.mod.textureNamespace, "block/" + variant.prefix() + this.ore + "_ore");
+        String pattern = variant == NodeVariant.DEEPSLATE ? this.mod.deepslateTexture : this.mod.stoneTexture;
+        return Identifier.parse(pattern.formatted(this.ore));
     }
 
     private static TagKey<Item> raw(String material) {
         return common("raw_materials/" + material);
+    }
+
+    private static TagKey<Item> gem(String material) {
+        return common("gems/" + material);
     }
 
     private static TagKey<Item> common(String path) {
