@@ -5,6 +5,10 @@
     "resourcenodes:copper_node",
     "resourcenodes:deepslate_copper_node",
     "resourcenodes:lapis_node",
-    "resourcenodes:deepslate_lapis_node"
+    "resourcenodes:deepslate_lapis_node",
+    {
+      "id": "#resourcenodes:added_nodes/needs_stone_tool",
+      "required": false
+    }
   ]
 }

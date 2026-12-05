@@ -1,0 +1,1 @@
+com.ammonium.resourcenodes.compat.kubejs.ResourceNodesKubeJSPlugin

@@ -65,7 +65,7 @@ public class NodePocketFeature extends Feature<NodeDepositConfiguration> {
         int nodeCount = Math.min(context.config().nodeCount().sample(random), rockShell.size());
         for (BlockPos pos : rockShell.subList(0, nodeCount)) {
             NodeVariant variant = level.getBlockState(pos).is(BlockTags.DEEPSLATE_ORE_REPLACEABLES) ? NodeVariant.DEEPSLATE : NodeVariant.STONE;
-            BlockState node = ResourceNodes.NODES.get(context.config().nodeType(), variant).get().defaultBlockState()
+            BlockState node = ResourceNodes.nodes().get(context.config().nodeType(), variant).get().defaultBlockState()
                     .setValue(ResourceNodeBlock.NODE_STATE, NodeState.INACTIVE);
             level.setBlock(pos, node, Block.UPDATE_CLIENTS);
         }

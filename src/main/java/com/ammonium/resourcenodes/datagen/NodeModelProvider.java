@@ -35,8 +35,8 @@ class NodeModelProvider extends ModelProvider {
     protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         for (NodeVariant variant : NodeVariant.values()) {
             Identifier emptyModel = cubeAll(blockModels, variant.prefix() + "empty_node");
-            for (NodeType type : NodeType.values()) {
-                Block block = ResourceNodes.NODES.get(type, variant).get();
+            for (NodeType type : NodeType.BUILTIN) {
+                Block block = ResourceNodes.nodes().get(type, variant).get();
                 Identifier fullModel = cubeAll(blockModels, variant.blockId(type));
                 MultiVariant full = BlockModelGenerators.plainVariant(fullModel);
                 blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(

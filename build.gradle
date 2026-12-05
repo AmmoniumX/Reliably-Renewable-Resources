@@ -133,6 +133,14 @@ dependencies {
     // JEI, only in the development runs for looking up items and recipes. Not a dependency of this mod.
     localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 
+    // KubeJS, for the optional integration that lets startup and server scripts add node types and deposits.
+    // Compiled against, but not bundled or required; the dev runs include it so scripts can be tested.
+    compileOnly "maven.modrinth:kubejs:${kubejs_version}"
+    compileOnly "maven.modrinth:rhino:${rhino_version}"
+    localRuntime "maven.modrinth:kubejs:${kubejs_version}"
+    localRuntime "maven.modrinth:rhino:${rhino_version}"
+    localRuntime "maven.modrinth:better-advanced-tooltips:${better_advanced_tooltips_version}"
+
     // Example mod dependency using a mod jar from ./libs with a flat dir repository
     // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar
     // The group id is ignored when searching -- in this case, it is "blank"

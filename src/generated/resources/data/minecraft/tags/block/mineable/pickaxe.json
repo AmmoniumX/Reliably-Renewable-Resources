@@ -15,6 +15,10 @@
     "resourcenodes:lapis_node",
     "resourcenodes:deepslate_lapis_node",
     "resourcenodes:diamond_node",
-    "resourcenodes:deepslate_diamond_node"
+    "resourcenodes:deepslate_diamond_node",
+    {
+      "id": "#resourcenodes:added_nodes/mineable/pickaxe",
+      "required": false
+    }
   ]
 }

@@ -1,5 +1,8 @@
 package com.ammonium.resourcenodes.datagen;
 
+import java.util.Map;
+import java.util.Objects;
+
 import com.ammonium.resourcenodes.block.NodeType;
 
 import net.minecraft.tags.BiomeTags;
@@ -19,16 +22,18 @@ import net.minecraft.world.level.biome.Biome;
  * @param biomes    biomes the pocket generates in
  */
 record NodeSiteData(int rarity, int minY, int maxY, IntProvider nodeCount, TagKey<Biome> biomes) {
+    private static final Map<NodeType, NodeSiteData> DATA = Map.of(
+            NodeType.COAL, new NodeSiteData(24, 0, 128, UniformInt.of(4, 7), BiomeTags.IS_OVERWORLD),
+            NodeType.IRON, new NodeSiteData(32, -24, 56, UniformInt.of(4, 7), BiomeTags.IS_OVERWORLD),
+            NodeType.COPPER, new NodeSiteData(32, -16, 112, UniformInt.of(4, 7), BiomeTags.IS_OVERWORLD),
+            NodeType.GOLD, new NodeSiteData(32, -58, 32, UniformInt.of(3, 5), BiomeTags.IS_OVERWORLD),
+            NodeType.REDSTONE, new NodeSiteData(32, -58, 16, UniformInt.of(3, 6), BiomeTags.IS_OVERWORLD),
+            NodeType.EMERALD, new NodeSiteData(32, -16, 128, UniformInt.of(2, 4), BiomeTags.IS_MOUNTAIN),
+            NodeType.LAPIS, new NodeSiteData(32, -32, 32, UniformInt.of(3, 5), BiomeTags.IS_OVERWORLD),
+            NodeType.DIAMOND, new NodeSiteData(40, -58, 16, UniformInt.of(2, 4), BiomeTags.IS_OVERWORLD));
+
+    /** The pocket settings of a built-in type. */
     static NodeSiteData of(NodeType type) {
-        return switch (type) {
-            case COAL -> new NodeSiteData(24, 0, 128, UniformInt.of(4, 7), BiomeTags.IS_OVERWORLD);
-            case IRON -> new NodeSiteData(32, -24, 56, UniformInt.of(4, 7), BiomeTags.IS_OVERWORLD);
-            case COPPER -> new NodeSiteData(32, -16, 112, UniformInt.of(4, 7), BiomeTags.IS_OVERWORLD);
-            case GOLD -> new NodeSiteData(32, -58, 32, UniformInt.of(3, 5), BiomeTags.IS_OVERWORLD);
-            case REDSTONE -> new NodeSiteData(32, -58, 16, UniformInt.of(3, 6), BiomeTags.IS_OVERWORLD);
-            case EMERALD -> new NodeSiteData(32, -16, 128, UniformInt.of(2, 4), BiomeTags.IS_MOUNTAIN);
-            case LAPIS -> new NodeSiteData(32, -32, 32, UniformInt.of(3, 5), BiomeTags.IS_OVERWORLD);
-            case DIAMOND -> new NodeSiteData(40, -58, 16, UniformInt.of(2, 4), BiomeTags.IS_OVERWORLD);
-        };
+        return Objects.requireNonNull(DATA.get(type), () -> "No pocket settings for node type " + type);
     }
 }

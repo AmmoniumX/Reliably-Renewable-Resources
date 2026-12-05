@@ -1,10 +1,13 @@
 package com.ammonium.resourcenodes;
 
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
 import com.ammonium.resourcenodes.block.NodeBlocks;
+import com.ammonium.resourcenodes.block.NodeType;
+import com.ammonium.resourcenodes.compat.kubejs.KubeJSNodeTypes;
 import com.ammonium.resourcenodes.item.NodeActivatorItem;
 import com.ammonium.resourcenodes.item.ScannerToolItem;
 import com.ammonium.resourcenodes.worldgen.NodeBoulderFeature;
@@ -16,11 +19,13 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
@@ -28,6 +33,7 @@ import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(ResourceNodes.MODID)
@@ -43,8 +49,9 @@ public class ResourceNodes {
     // Create a Deferred Register to hold world generation Features which will all be registered under the "resourcenodes" namespace
     public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, MODID);
 
-    // Ore nodes: drop the vanilla ore's loot, then stay in the world as unbreakable emptied nodes until they refill
-    public static final NodeBlocks NODES = NodeBlocks.register(BLOCKS, ITEMS);
+    // Ore nodes: drop the vanilla ore's loot, then stay in the world as unbreakable emptied nodes until they refill.
+    // Registered at the first RegisterEvent, once every node type (including KubeJS ones) is known.
+    private static @Nullable NodeBlocks nodes;
 
     // Turns inactive (world generated) nodes into renewable ones
     public static final DeferredItem<NodeActivatorItem> NODE_ACTIVATOR = ITEMS.registerItem("node_activator", NodeActivatorItem::new);
@@ -63,6 +70,8 @@ public class ResourceNodes {
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
 
+        // Adds the node blocks to BLOCKS and ITEMS before those registers fire, so this runs first
+        modEventBus.addListener(EventPriority.HIGHEST, ResourceNodes::registerNodeBlocks);
         // Register the Deferred Register to the mod event bus so blocks get registered
         BLOCKS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so items get registered
@@ -83,6 +92,31 @@ public class ResourceNodes {
         modContainer.registerConfig(ModConfig.Type.SERVER, ServerConfig.SPEC);
     }
 
+    /** Every node block and item. Only available once registration has started. */
+    public static NodeBlocks nodes() {
+        if (nodes == null) {
+            throw new IllegalStateException("Node blocks are not registered yet");
+        }
+        return nodes;
+    }
+
+    /**
+     * On the first registry event, collects the node types added by KubeJS startup scripts (the
+     * scripts have already run by now, in KubeJS's constructor), then registers a block and item
+     * for every type. Block and item registry events come later, so the deferred registers still
+     * accept the entries.
+     */
+    private static void registerNodeBlocks(RegisterEvent event) {
+        if (nodes != null) {
+            return;
+        }
+        if (ModList.get().isLoaded("kubejs")) {
+            KubeJSNodeTypes.register();
+        }
+        NodeType.freeze();
+        nodes = NodeBlocks.register(BLOCKS, ITEMS);
+    }
+
     private void commonSetup(FMLCommonSetupEvent event) {
         // Some common setup code
         LOGGER.info("HELLO FROM COMMON SETUP");
@@ -99,7 +133,7 @@ public class ResourceNodes {
     // Add the mod's blocks and items to the vanilla creative tabs
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
-            NODES.items().forEach(event::accept);
+            nodes().items().forEach(event::accept);
         }
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(NODE_ACTIVATOR);
