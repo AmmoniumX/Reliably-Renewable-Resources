@@ -24,7 +24,7 @@ public final class DataGenerators {
     @SubscribeEvent
     static void gatherData(GatherDataEvent.Client event) {
         // Registered first so the providers below can look up the generated worldgen entries.
-        event.createDatapackRegistryObjects(NodeWorldgen.registrySetBuilder());
+        event.createDatapackRegistryObjects(NodeWorldgen.registrySetBuilder(), NodeWorldgen.conditions());
         event.createProvider(NodeModelProvider::new);
         event.createProvider(NodeIconProvider::new);
         event.createProvider(EnglishLanguageProvider::new);

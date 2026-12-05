@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "resourcenodes:node_type",
+      "node_type": "thermal_tin"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "resourcenodes:thermal_tin_node_boulder",
+  "step": "local_modifications"
+}

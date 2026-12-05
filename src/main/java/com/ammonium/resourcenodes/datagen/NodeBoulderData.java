@@ -4,6 +4,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import com.ammonium.resourcenodes.block.NodeType;
+import com.ammonium.resourcenodes.compat.ModNode;
 
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -23,8 +24,13 @@ record NodeBoulderData(int rarity, IntProvider nodeCount) {
             NodeType.COPPER, new NodeBoulderData(96, UniformInt.of(4, 7)),
             NodeType.GOLD, new NodeBoulderData(160, UniformInt.of(3, 5)));
 
-    /** The built-in type's boulder settings, or empty if the type has no boulders. */
+    /** The boulder settings of a built-in type or a type for another mod's ore ({@link ModNode}), or empty if the type has no boulders. */
     static Optional<NodeBoulderData> of(NodeType type) {
-        return Optional.ofNullable(DATA.get(type));
+        NodeBoulderData data = DATA.get(type);
+        if (data != null) {
+            return Optional.of(data);
+        }
+        return ModNode.byName(type.getSerializedName()).flatMap(ModNode::boulder)
+                .map(boulder -> new NodeBoulderData(boulder.rarity(), UniformInt.of(boulder.minNodes(), boulder.maxNodes())));
     }
 }

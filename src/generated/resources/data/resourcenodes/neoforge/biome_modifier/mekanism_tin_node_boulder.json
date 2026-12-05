@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "resourcenodes:node_type",
+      "node_type": "mekanism_tin"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "resourcenodes:mekanism_tin_node_boulder",
+  "step": "local_modifications"
+}

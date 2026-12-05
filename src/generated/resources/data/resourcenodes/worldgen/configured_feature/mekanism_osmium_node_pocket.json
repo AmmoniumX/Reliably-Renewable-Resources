@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "resourcenodes:node_type",
+      "node_type": "mekanism_osmium"
+    }
+  ],
+  "type": "resourcenodes:node_pocket",
+  "config": {
+    "node_count": {
+      "type": "minecraft:uniform",
+      "max_inclusive": 6,
+      "min_inclusive": 3
+    },
+    "node_type": "mekanism_osmium"
+  }
+}

@@ -1,9 +1,9 @@
 package com.ammonium.resourcenodes.datagen;
 
 import java.util.Map;
-import java.util.Objects;
 
 import com.ammonium.resourcenodes.block.NodeType;
+import com.ammonium.resourcenodes.compat.ModNode;
 
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.TagKey;
@@ -32,8 +32,14 @@ record NodeSiteData(int rarity, int minY, int maxY, IntProvider nodeCount, TagKe
             NodeType.LAPIS, new NodeSiteData(32, -32, 32, UniformInt.of(3, 5), BiomeTags.IS_OVERWORLD),
             NodeType.DIAMOND, new NodeSiteData(40, -58, 16, UniformInt.of(2, 4), BiomeTags.IS_OVERWORLD));
 
-    /** The pocket settings of a built-in type. */
+    /** The pocket settings of a built-in type or a type for another mod's ore ({@link ModNode}). */
     static NodeSiteData of(NodeType type) {
-        return Objects.requireNonNull(DATA.get(type), () -> "No pocket settings for node type " + type);
+        NodeSiteData data = DATA.get(type);
+        if (data != null) {
+            return data;
+        }
+        ModNode.Pocket pocket = ModNode.byName(type.getSerializedName())
+                .orElseThrow(() -> new IllegalStateException("No pocket settings for node type " + type)).pocket();
+        return new NodeSiteData(pocket.rarity(), pocket.minY(), pocket.maxY(), UniformInt.of(pocket.minNodes(), pocket.maxNodes()), BiomeTags.IS_OVERWORLD);
     }
 }

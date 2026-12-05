@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "resourcenodes:node_type",
+      "node_type": "create_zinc"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "resourcenodes:create_zinc_node_pocket",
+  "step": "underground_structures"
+}

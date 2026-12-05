@@ -7,6 +7,62 @@
     "resourcenodes:lapis_node",
     "resourcenodes:deepslate_lapis_node",
     {
+      "id": "resourcenodes:mekanism_osmium_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:deepslate_mekanism_osmium_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:mekanism_tin_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:deepslate_mekanism_tin_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:thermal_tin_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:deepslate_thermal_tin_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:mekanism_lead_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:deepslate_mekanism_lead_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:thermal_lead_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:deepslate_thermal_lead_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:mekanism_fluorite_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:deepslate_mekanism_fluorite_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:create_zinc_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:deepslate_create_zinc_node",
+      "required": false
+    },
+    {
       "id": "#resourcenodes:added_nodes/needs_stone_tool",
       "required": false
     }

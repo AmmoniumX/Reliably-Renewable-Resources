@@ -7,6 +7,7 @@ import com.ammonium.resourcenodes.block.NodeState;
 import com.ammonium.resourcenodes.block.NodeType;
 import com.ammonium.resourcenodes.block.NodeVariant;
 import com.ammonium.resourcenodes.block.ResourceNodeBlock;
+import com.ammonium.resourcenodes.compat.NodeTypeCondition;
 
 import net.minecraft.advancements.criterion.StatePropertiesPredicate;
 import net.minecraft.core.Holder;
@@ -21,6 +22,7 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
+import net.minecraft.world.level.storage.loot.entries.TagEntry;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
@@ -29,7 +31,8 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 /**
- * Loot tables for every node. A full node drops what the vanilla ore drops without Silk Touch.
+ * Loot tables for every node. A full node drops what the vanilla ore drops without Silk Touch, or
+ * for another mod's ore, one item of the ore's common raw material or gem tag.
  * An inactive node drops between {@link ResourceNodeBlock#INACTIVE_MIN_DROP_MULTIPLIER}x the minimum
  * and {@link ResourceNodeBlock#INACTIVE_MAX_DROP_MULTIPLIER}x the maximum of that. Fortune applies to both.
  */
@@ -40,10 +43,15 @@ class NodeLootSubProvider extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
-        for (NodeType type : NodeType.BUILTIN) {
+        for (NodeType type : NodeType.values()) {
             for (NodeVariant variant : NodeVariant.values()) {
                 Block block = ResourceNodes.nodes().get(type, variant).get();
-                this.add(block, this.createNodeDrops(block, NodeTypeData.of(type)));
+                LootTable.Builder table = this.createNodeDrops(block, NodeTypeData.of(type));
+                if (!type.isBuiltin()) {
+                    // The block, and any item of the drop tag, only exist while the type does.
+                    table.withCondition(new NodeTypeCondition(type.getSerializedName()));
+                }
+                this.add(block, table);
             }
         }
     }
@@ -62,7 +70,8 @@ class NodeLootSubProvider extends BlockLootSubProvider {
 
     private LootPoolSingletonContainer.Builder<?> dropEntry(Block block, NodeTypeData data, float min, float max) {
         Holder<Enchantment> fortune = this.registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
-        LootPoolSingletonContainer.Builder<?> entry = LootItem.lootTableItem(data.drop());
+        // A tag drops one of its items, picked at random if several mods add one.
+        LootPoolSingletonContainer.Builder<?> entry = data.drop().map(LootItem::lootTableItem, TagEntry::expandTag);
         if (min != 1.0F || max != 1.0F) {
             entry.apply(SetItemCountFunction.setCount(UniformGenerator.between(min, max)));
         }
@@ -72,6 +81,6 @@ class NodeLootSubProvider extends BlockLootSubProvider {
 
     @Override
     protected Iterable<Block> getKnownBlocks() {
-        return NodeType.BUILTIN.stream().flatMap(type -> ResourceNodes.nodes().blocks(type).stream()).<Block>map(DeferredBlock::get).toList();
+        return ResourceNodes.nodes().blocks().stream().<Block>map(DeferredBlock::get).toList();
     }
 }

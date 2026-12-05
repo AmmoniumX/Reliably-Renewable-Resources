@@ -1,0 +1,10 @@
+{
+  "far_distance": 128,
+  "near_distance": 24,
+  "sprites": [
+    "resourcenodes:thermal_lead_node_0",
+    "resourcenodes:thermal_lead_node_1",
+    "resourcenodes:thermal_lead_node_2",
+    "resourcenodes:thermal_lead_node_3"
+  ]
+}

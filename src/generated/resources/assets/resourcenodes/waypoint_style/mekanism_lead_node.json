@@ -1,0 +1,10 @@
+{
+  "far_distance": 128,
+  "near_distance": 24,
+  "sprites": [
+    "resourcenodes:mekanism_lead_node_0",
+    "resourcenodes:mekanism_lead_node_1",
+    "resourcenodes:mekanism_lead_node_2",
+    "resourcenodes:mekanism_lead_node_3"
+  ]
+}

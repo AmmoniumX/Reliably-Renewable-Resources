@@ -1,0 +1,10 @@
+{
+  "far_distance": 128,
+  "near_distance": 24,
+  "sprites": [
+    "resourcenodes:create_zinc_node_0",
+    "resourcenodes:create_zinc_node_1",
+    "resourcenodes:create_zinc_node_2",
+    "resourcenodes:create_zinc_node_3"
+  ]
+}

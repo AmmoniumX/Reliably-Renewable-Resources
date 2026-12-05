@@ -1,9 +1,12 @@
 package com.ammonium.resourcenodes.datagen;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import com.ammonium.resourcenodes.ResourceNodes;
 import com.ammonium.resourcenodes.block.NodeType;
+import com.ammonium.resourcenodes.compat.NodeTypeCondition;
 import com.ammonium.resourcenodes.worldgen.NodeDepositConfiguration;
 
 import net.minecraft.core.HolderGetter;
@@ -24,6 +27,7 @@ import net.minecraft.world.level.levelgen.placement.HeightRangePlacement;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
+import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.common.world.BiomeModifiers;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -44,6 +48,26 @@ final class NodeWorldgen {
     private NodeWorldgen() {
     }
 
+    /**
+     * Load conditions of the entries of types for other mods' ores: they only load while the type
+     * exists, since their configurations name the type.
+     */
+    static Map<ResourceKey<?>, List<ICondition>> conditions() {
+        Map<ResourceKey<?>, List<ICondition>> conditions = new HashMap<>();
+        for (NodeType type : NodeType.values()) {
+            if (type.isBuiltin()) {
+                continue;
+            }
+            List<ICondition> condition = List.of(new NodeTypeCondition(type.getSerializedName()));
+            for (String suffix : List.of(POCKET, BOULDER)) {
+                conditions.put(key(Registries.CONFIGURED_FEATURE, type, suffix), condition);
+                conditions.put(key(Registries.PLACED_FEATURE, type, suffix), condition);
+                conditions.put(key(NeoForgeRegistries.Keys.BIOME_MODIFIERS, type, suffix), condition);
+            }
+        }
+        return conditions;
+    }
+
     static RegistrySetBuilder registrySetBuilder() {
         return new RegistrySetBuilder()
                 .add(Registries.CONFIGURED_FEATURE, NodeWorldgen::configuredFeatures)
@@ -52,7 +76,7 @@ final class NodeWorldgen {
     }
 
     private static void configuredFeatures(BootstrapContext<ConfiguredFeature<?, ?>> context) {
-        for (NodeType type : NodeType.BUILTIN) {
+        for (NodeType type : NodeType.values()) {
             context.register(key(Registries.CONFIGURED_FEATURE, type, POCKET), new ConfiguredFeature<>(ResourceNodes.NODE_POCKET.get(),
                     new NodeDepositConfiguration(type, NodeSiteData.of(type).nodeCount())));
             NodeBoulderData.of(type).ifPresent(boulder -> context.register(key(Registries.CONFIGURED_FEATURE, type, BOULDER),
@@ -62,7 +86,7 @@ final class NodeWorldgen {
 
     private static void placedFeatures(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
-        for (NodeType type : NodeType.BUILTIN) {
+        for (NodeType type : NodeType.values()) {
             NodeSiteData site = NodeSiteData.of(type);
             context.register(key(Registries.PLACED_FEATURE, type, POCKET), new PlacedFeature(
                     configuredFeatures.getOrThrow(key(Registries.CONFIGURED_FEATURE, type, POCKET)),
@@ -84,7 +108,7 @@ final class NodeWorldgen {
     private static void biomeModifiers(BootstrapContext<BiomeModifier> context) {
         HolderGetter<Biome> biomes = context.lookup(Registries.BIOME);
         HolderGetter<PlacedFeature> placedFeatures = context.lookup(Registries.PLACED_FEATURE);
-        for (NodeType type : NodeType.BUILTIN) {
+        for (NodeType type : NodeType.values()) {
             HolderSet<Biome> typeBiomes = biomes.getOrThrow(NodeSiteData.of(type).biomes());
             context.register(key(NeoForgeRegistries.Keys.BIOME_MODIFIERS, type, POCKET), new BiomeModifiers.AddFeaturesBiomeModifier(
                     typeBiomes,

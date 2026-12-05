@@ -9,6 +9,30 @@
     "resourcenodes:diamond_node",
     "resourcenodes:deepslate_diamond_node",
     {
+      "id": "resourcenodes:mekanism_uranium_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:deepslate_mekanism_uranium_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:thermal_silver_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:deepslate_thermal_silver_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:thermal_nickel_node",
+      "required": false
+    },
+    {
+      "id": "resourcenodes:deepslate_thermal_nickel_node",
+      "required": false
+    },
+    {
       "id": "#resourcenodes:added_nodes/needs_iron_tool",
       "required": false
     }

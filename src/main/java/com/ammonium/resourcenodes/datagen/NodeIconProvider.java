@@ -37,13 +37,13 @@ class NodeIconProvider implements DataProvider {
         List<CompletableFuture<?>> writes = new ArrayList<>();
         Map<Identifier, WaypointStyle> styles = new HashMap<>();
         for (int size = 0; size < NodeIcons.SIZES; size++) {
-            for (NodeType type : NodeType.BUILTIN) {
+            for (NodeType type : NodeType.values()) {
                 byte[] png = NodeIconImages.iconPng(size, type.color());
                 Identifier sprite = NodeIcons.sprite(type, size);
                 writes.add(CompletableFuture.runAsync(() -> write(cache, sprite, png)));
             }
         }
-        for (NodeType type : NodeType.BUILTIN) {
+        for (NodeType type : NodeType.values()) {
             List<Identifier> sprites = new ArrayList<>();
             for (int size = 0; size < NodeIcons.SIZES; size++) {
                 sprites.add(NodeIcons.sprite(type, size));

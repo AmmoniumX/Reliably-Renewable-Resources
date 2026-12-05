@@ -5,6 +5,7 @@ import com.ammonium.resourcenodes.block.NodeState;
 import com.ammonium.resourcenodes.block.NodeType;
 import com.ammonium.resourcenodes.block.NodeVariant;
 import com.ammonium.resourcenodes.block.ResourceNodeBlock;
+import com.ammonium.resourcenodes.compat.ModNode;
 
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
@@ -23,7 +24,7 @@ import net.minecraft.world.level.block.Block;
 
 /**
  * Block states, block models and item models. Each node uses its own texture
- * ({@code block/<node id>}) while inactive or full, and its variant's shared empty texture
+ * ({@code block/<node id>}), or for another mod's ore that mod's ore texture, while inactive or full, and its variant's shared empty texture
  * ({@code block/<variant prefix>empty_node}) while emptied.
  */
 class NodeModelProvider extends ModelProvider {
@@ -35,9 +36,11 @@ class NodeModelProvider extends ModelProvider {
     protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         for (NodeVariant variant : NodeVariant.values()) {
             Identifier emptyModel = cubeAll(blockModels, variant.prefix() + "empty_node");
-            for (NodeType type : NodeType.BUILTIN) {
+            for (NodeType type : NodeType.values()) {
                 Block block = ResourceNodes.nodes().get(type, variant).get();
-                Identifier fullModel = cubeAll(blockModels, variant.blockId(type));
+                Identifier modelId = Identifier.fromNamespaceAndPath(ResourceNodes.MODID, "block/" + variant.blockId(type));
+                Identifier texture = ModNode.byName(type.getSerializedName()).map(node -> node.texture(variant)).orElse(modelId);
+                Identifier fullModel = ModelTemplates.CUBE_ALL.create(modelId, TextureMapping.cube(new Material(texture)), blockModels.modelOutput);
                 MultiVariant full = BlockModelGenerators.plainVariant(fullModel);
                 blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(
                         PropertyDispatch.initial(ResourceNodeBlock.NODE_STATE)

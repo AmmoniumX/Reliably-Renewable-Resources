@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "node_state=emptied": {
+      "model": "resourcenodes:block/deepslate_empty_node"
+    },
+    "node_state=full": {
+      "model": "resourcenodes:block/deepslate_thermal_lead_node"
+    },
+    "node_state=inactive": {
+      "model": "resourcenodes:block/deepslate_thermal_lead_node"
+    }
+  }
+}
