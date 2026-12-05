@@ -9,18 +9,15 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.resources.Identifier;
-import net.minecraft.util.ARGB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.gui.GuiLayer;
 
 /**
  * Draws an on-screen waypoint over every scanned deposit that is close to the player: the
- * deposit's colored locator dot at its position on screen, with the distance below it. Shown
+ * deposit's largest locator bar icon at its position on screen, with the distance below it. Shown
  * through walls, for deposits with an active scanner marker within the configured distance.
  */
 public class DepositWaypointLayer implements GuiLayer {
-    private static final Identifier DOT_SPRITE = Identifier.withDefaultNamespace("hud/locator_bar_dot/default_0");
     private static final int DOT_SIZE = 9;
     private static final int TEXT_COLOR = 0xFFFFFFFF;
     /** Points closer to the camera plane than this are not drawn, to avoid huge jumps near the edge of view. */
@@ -52,8 +49,8 @@ public class DepositWaypointLayer implements GuiLayer {
             int x = (int) Math.round(halfWidth - dot(offset, camera.leftVector()) / depth * scale);
             int y = (int) Math.round(halfHeight - dot(offset, camera.upVector()) / depth * scale);
 
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, DOT_SPRITE, x - DOT_SIZE / 2, y - DOT_SIZE / 2, DOT_SIZE, DOT_SIZE,
-                    ARGB.opaque(deposit.type().color()));
+            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, NodeIcons.spriteLocation(deposit.type(), 0),
+                    x - DOT_SIZE / 2, y - DOT_SIZE / 2, DOT_SIZE, DOT_SIZE);
             graphics.centeredText(minecraft.font, Math.round(distance) + "m", x, y + DOT_SIZE / 2 + 2, TEXT_COLOR);
         }
     }

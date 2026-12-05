@@ -26,6 +26,7 @@ public final class DataGenerators {
         // Registered first so the providers below can look up the generated worldgen entries.
         event.createDatapackRegistryObjects(NodeWorldgen.registrySetBuilder());
         event.createProvider(NodeModelProvider::new);
+        event.createProvider(NodeIconProvider::new);
         event.createProvider(EnglishLanguageProvider::new);
         event.createProvider(NodeBlockTagsProvider::new);
         event.createProvider((output, lookupProvider) -> new LootTableProvider(output, Set.of(),

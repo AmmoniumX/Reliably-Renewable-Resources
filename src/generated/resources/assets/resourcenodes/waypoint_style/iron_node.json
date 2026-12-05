@@ -1,0 +1,10 @@
+{
+  "far_distance": 128,
+  "near_distance": 24,
+  "sprites": [
+    "resourcenodes:iron_node_0",
+    "resourcenodes:iron_node_1",
+    "resourcenodes:iron_node_2",
+    "resourcenodes:iron_node_3"
+  ]
+}

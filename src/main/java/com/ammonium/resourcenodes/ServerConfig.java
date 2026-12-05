@@ -11,7 +11,7 @@ public final class ServerConfig {
 
     public static final ModConfigSpec.IntValue SCANNER_RADIUS = BUILDER
             .comment("How far, in blocks, the scanner tool searches for node deposits. Only chunks loaded on the player's client are searched.")
-            .defineInRange("scannerRadius", 96, 8, 160);
+            .defineInRange("scannerRadius", 64, 8, 160);
 
     public static final ModConfigSpec.IntValue SCANNER_MARKER_DURATION = BUILDER
             .comment("How long, in seconds, the scanner tool's locator bar markers stay visible.")

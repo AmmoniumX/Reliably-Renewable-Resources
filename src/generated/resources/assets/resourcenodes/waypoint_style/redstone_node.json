@@ -1,0 +1,10 @@
+{
+  "far_distance": 128,
+  "near_distance": 24,
+  "sprites": [
+    "resourcenodes:redstone_node_0",
+    "resourcenodes:redstone_node_1",
+    "resourcenodes:redstone_node_2",
+    "resourcenodes:redstone_node_3"
+  ]
+}

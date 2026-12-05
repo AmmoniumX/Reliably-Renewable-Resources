@@ -1,0 +1,10 @@
+{
+  "far_distance": 128,
+  "near_distance": 24,
+  "sprites": [
+    "resourcenodes:coal_node_0",
+    "resourcenodes:coal_node_1",
+    "resourcenodes:coal_node_2",
+    "resourcenodes:coal_node_3"
+  ]
+}

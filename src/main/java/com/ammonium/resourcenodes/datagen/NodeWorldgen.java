@@ -33,7 +33,8 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * placed feature and biome modifier for each kind of deposit:
  * <ul>
  *     <li>{@code <type>_node_pocket}: underground pockets, using {@link NodeSiteData}</li>
- *     <li>{@code <type>_node_boulder}: surface boulders, using {@link NodeBoulderData}</li>
+ *     <li>{@code <type>_node_boulder}: surface boulders, using {@link NodeBoulderData}. Types
+ *     without boulder settings get no boulder entries.</li>
  * </ul>
  */
 final class NodeWorldgen {
@@ -54,8 +55,8 @@ final class NodeWorldgen {
         for (NodeType type : NodeType.values()) {
             context.register(key(Registries.CONFIGURED_FEATURE, type, POCKET), new ConfiguredFeature<>(ResourceNodes.NODE_POCKET.get(),
                     new NodeDepositConfiguration(type, NodeSiteData.of(type).nodeCount())));
-            context.register(key(Registries.CONFIGURED_FEATURE, type, BOULDER), new ConfiguredFeature<>(ResourceNodes.NODE_BOULDER.get(),
-                    new NodeDepositConfiguration(type, NodeBoulderData.of(type).nodeCount())));
+            NodeBoulderData.of(type).ifPresent(boulder -> context.register(key(Registries.CONFIGURED_FEATURE, type, BOULDER),
+                    new ConfiguredFeature<>(ResourceNodes.NODE_BOULDER.get(), new NodeDepositConfiguration(type, boulder.nodeCount()))));
         }
     }
 
@@ -70,13 +71,13 @@ final class NodeWorldgen {
                             InSquarePlacement.spread(),
                             HeightRangePlacement.uniform(VerticalAnchor.absolute(site.minY()), VerticalAnchor.absolute(site.maxY())),
                             BiomeFilter.biome())));
-            context.register(key(Registries.PLACED_FEATURE, type, BOULDER), new PlacedFeature(
+            NodeBoulderData.of(type).ifPresent(boulder -> context.register(key(Registries.PLACED_FEATURE, type, BOULDER), new PlacedFeature(
                     configuredFeatures.getOrThrow(key(Registries.CONFIGURED_FEATURE, type, BOULDER)),
                     List.of(
-                            RarityFilter.onAverageOnceEvery(NodeBoulderData.of(type).rarity()),
+                            RarityFilter.onAverageOnceEvery(boulder.rarity()),
                             InSquarePlacement.spread(),
                             PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
-                            BiomeFilter.biome())));
+                            BiomeFilter.biome()))));
         }
     }
 
@@ -89,11 +90,13 @@ final class NodeWorldgen {
                     typeBiomes,
                     HolderSet.direct(placedFeatures.getOrThrow(key(Registries.PLACED_FEATURE, type, POCKET))),
                     GenerationStep.Decoration.UNDERGROUND_STRUCTURES));
-            // Same step as vanilla's forest rocks: after the terrain, before trees and plants.
-            context.register(key(NeoForgeRegistries.Keys.BIOME_MODIFIERS, type, BOULDER), new BiomeModifiers.AddFeaturesBiomeModifier(
-                    typeBiomes,
-                    HolderSet.direct(placedFeatures.getOrThrow(key(Registries.PLACED_FEATURE, type, BOULDER))),
-                    GenerationStep.Decoration.LOCAL_MODIFICATIONS));
+            if (NodeBoulderData.of(type).isPresent()) {
+                // Same step as vanilla's forest rocks: after the terrain, before trees and plants.
+                context.register(key(NeoForgeRegistries.Keys.BIOME_MODIFIERS, type, BOULDER), new BiomeModifiers.AddFeaturesBiomeModifier(
+                        typeBiomes,
+                        HolderSet.direct(placedFeatures.getOrThrow(key(Registries.PLACED_FEATURE, type, BOULDER))),
+                        GenerationStep.Decoration.LOCAL_MODIFICATIONS));
+            }
         }
     }
 

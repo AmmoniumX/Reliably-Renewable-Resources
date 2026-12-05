@@ -48,8 +48,9 @@ public final class DepositMarkers {
 
         private TrackedWaypoint waypoint() {
             Waypoint.Icon icon = new Waypoint.Icon();
-            // The locator bar expects ARGB, and the type's color has no alpha.
-            icon.color = Optional.of(ARGB.opaque(this.deposit.type().color()));
+            icon.style = NodeIcons.style(this.deposit.type());
+            // The locator bar tints the icon with this color. The icons already carry the ore's color, so leave them as they are.
+            icon.color = Optional.of(ARGB.opaque(0xFFFFFF));
             return TrackedWaypoint.setPosition(this.id, icon, this.position);
         }
     }
