@@ -1,5 +1,8 @@
 package com.ammonium.resourcenodes;
 
+import java.util.List;
+
+import com.ammonium.resourcenodes.block.NodeType;
 import com.ammonium.resourcenodes.client.DepositMarkers;
 import com.ammonium.resourcenodes.client.DepositScanner;
 import com.ammonium.resourcenodes.client.DepositWaypointLayer;
@@ -7,7 +10,9 @@ import com.ammonium.resourcenodes.client.ResourceNodeClientExtensions;
 import com.ammonium.resourcenodes.item.ScannerToolItem;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -17,6 +22,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
@@ -47,7 +53,22 @@ public class ResourceNodesClient {
 
     @SubscribeEvent
     static void registerClientExtensions(RegisterClientExtensionsEvent event) {
-        event.registerBlock(new ResourceNodeClientExtensions(), ResourceNodes.NODES.blocks().stream().map(DeferredBlock::get).toArray(Block[]::new));
+        event.registerBlock(new ResourceNodeClientExtensions(), ResourceNodes.nodes().blocks().stream().map(DeferredBlock::get).toArray(Block[]::new));
+    }
+
+    /**
+     * Added node types without their own texture use the {@code resourcenodes:block/tinted_node}
+     * model, whose ore overlay (tint index 0) takes the type's color. Built-in models have no tinted
+     * faces, so they are left alone.
+     */
+    @SubscribeEvent
+    static void registerBlockTints(RegisterColorHandlersEvent.BlockTintSources event) {
+        for (NodeType type : NodeType.values()) {
+            if (!type.isBuiltin()) {
+                event.register(List.of(BlockTintSources.constant(ARGB.opaque(type.color()))),
+                        ResourceNodes.nodes().blocks(type).stream().map(DeferredBlock::get).toArray(Block[]::new));
+            }
+        }
     }
 
     @SubscribeEvent

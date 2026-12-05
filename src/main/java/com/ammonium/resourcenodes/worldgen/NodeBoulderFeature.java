@@ -78,7 +78,7 @@ public class NodeBoulderFeature extends Feature<NodeDepositConfiguration> {
         List<BlockPos> nodeSpots = new ArrayList<>(VISIBLE_SURFACE);
         Util.shuffle(nodeSpots, random);
         int nodeCount = Math.min(context.config().nodeCount().sample(random), nodeSpots.size());
-        BlockState node = ResourceNodes.NODES.get(context.config().nodeType(), NodeVariant.STONE).get().defaultBlockState()
+        BlockState node = ResourceNodes.nodes().get(context.config().nodeType(), NodeVariant.STONE).get().defaultBlockState()
                 .setValue(ResourceNodeBlock.NODE_STATE, NodeState.INACTIVE);
         for (BlockPos offset : nodeSpots.subList(0, nodeCount)) {
             BlockPos blockPos = center.offset(offset);

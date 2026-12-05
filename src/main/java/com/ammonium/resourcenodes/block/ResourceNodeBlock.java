@@ -56,6 +56,10 @@ public class ResourceNodeBlock extends Block {
 
     /** Same explosion resistance as bedrock. */
     private static final float EMPTIED_EXPLOSION_RESISTANCE = 3_600_000.0F;
+    /** An inactive node drops between this times the minimum and {@link #INACTIVE_MAX_DROP_MULTIPLIER} times the maximum of a full node. */
+    public static final float INACTIVE_MIN_DROP_MULTIPLIER = 2.0F;
+    public static final float INACTIVE_MAX_DROP_MULTIPLIER = 4.0F;
+
     /** Inactive nodes take this many times longer to mine than full ones. */
     private static final float INACTIVE_BREAK_TIME_MULTIPLIER = 4.0F;
     /** How many dust particles appear on each uncovered face of a node when it is activated or deactivated. */

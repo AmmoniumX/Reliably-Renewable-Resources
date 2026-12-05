@@ -52,7 +52,7 @@ final class NodeWorldgen {
     }
 
     private static void configuredFeatures(BootstrapContext<ConfiguredFeature<?, ?>> context) {
-        for (NodeType type : NodeType.values()) {
+        for (NodeType type : NodeType.BUILTIN) {
             context.register(key(Registries.CONFIGURED_FEATURE, type, POCKET), new ConfiguredFeature<>(ResourceNodes.NODE_POCKET.get(),
                     new NodeDepositConfiguration(type, NodeSiteData.of(type).nodeCount())));
             NodeBoulderData.of(type).ifPresent(boulder -> context.register(key(Registries.CONFIGURED_FEATURE, type, BOULDER),
@@ -62,7 +62,7 @@ final class NodeWorldgen {
 
     private static void placedFeatures(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
-        for (NodeType type : NodeType.values()) {
+        for (NodeType type : NodeType.BUILTIN) {
             NodeSiteData site = NodeSiteData.of(type);
             context.register(key(Registries.PLACED_FEATURE, type, POCKET), new PlacedFeature(
                     configuredFeatures.getOrThrow(key(Registries.CONFIGURED_FEATURE, type, POCKET)),
@@ -84,7 +84,7 @@ final class NodeWorldgen {
     private static void biomeModifiers(BootstrapContext<BiomeModifier> context) {
         HolderGetter<Biome> biomes = context.lookup(Registries.BIOME);
         HolderGetter<PlacedFeature> placedFeatures = context.lookup(Registries.PLACED_FEATURE);
-        for (NodeType type : NodeType.values()) {
+        for (NodeType type : NodeType.BUILTIN) {
             HolderSet<Biome> typeBiomes = biomes.getOrThrow(NodeSiteData.of(type).biomes());
             context.register(key(NeoForgeRegistries.Keys.BIOME_MODIFIERS, type, POCKET), new BiomeModifiers.AddFeaturesBiomeModifier(
                     typeBiomes,

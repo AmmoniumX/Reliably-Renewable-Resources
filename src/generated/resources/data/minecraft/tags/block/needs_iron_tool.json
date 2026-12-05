@@ -7,6 +7,10 @@
     "resourcenodes:emerald_node",
     "resourcenodes:deepslate_emerald_node",
     "resourcenodes:diamond_node",
-    "resourcenodes:deepslate_diamond_node"
+    "resourcenodes:deepslate_diamond_node",
+    {
+      "id": "#resourcenodes:added_nodes/needs_iron_tool",
+      "required": false
+    }
   ]
 }
