@@ -4,6 +4,8 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
+import com.ammonium.resourcenodes.block.ResourceNodeBlock;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -14,7 +16,9 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -49,6 +53,22 @@ public class ResourceNodes {
     public static final DeferredBlock<Block> EXAMPLE_BLOCK = BLOCKS.registerSimpleBlock("example_block", p -> p.mapColor(MapColor.STONE));
     // Creates a new BlockItem with the id "resourcenodes:example_block", combining the namespace and path
     public static final DeferredItem<BlockItem> EXAMPLE_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("example_block", EXAMPLE_BLOCK);
+
+    // Iron nodes: drop raw iron like iron ore, then stay in the world as unbreakable emptied nodes until they refill
+    public static final DeferredBlock<ResourceNodeBlock> IRON_NODE = BLOCKS.registerBlock("iron_node", ResourceNodeBlock::new, p -> p
+            .mapColor(MapColor.STONE)
+            .instrument(NoteBlockInstrument.BASEDRUM)
+            .sound(SoundType.STONE)
+            .requiresCorrectToolForDrops()
+            .strength(3.0F, 3.0F));
+    public static final DeferredItem<BlockItem> IRON_NODE_ITEM = ITEMS.registerSimpleBlockItem("iron_node", IRON_NODE);
+    public static final DeferredBlock<ResourceNodeBlock> DEEPSLATE_IRON_NODE = BLOCKS.registerBlock("deepslate_iron_node", ResourceNodeBlock::new, p -> p
+            .mapColor(MapColor.DEEPSLATE)
+            .instrument(NoteBlockInstrument.BASEDRUM)
+            .sound(SoundType.DEEPSLATE)
+            .requiresCorrectToolForDrops()
+            .strength(4.5F, 3.0F));
+    public static final DeferredItem<BlockItem> DEEPSLATE_IRON_NODE_ITEM = ITEMS.registerSimpleBlockItem("deepslate_iron_node", DEEPSLATE_IRON_NODE);
 
     // Creates a new food item with the id "resourcenodes:example_id", nutrition 1 and saturation 2
     public static final DeferredItem<Item> EXAMPLE_ITEM = ITEMS.registerSimpleItem("example_item", p -> p.food(new FoodProperties.Builder()
@@ -105,6 +125,10 @@ public class ResourceNodes {
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(EXAMPLE_BLOCK_ITEM);
+        }
+        if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
+            event.accept(IRON_NODE_ITEM);
+            event.accept(DEEPSLATE_IRON_NODE_ITEM);
         }
     }
 

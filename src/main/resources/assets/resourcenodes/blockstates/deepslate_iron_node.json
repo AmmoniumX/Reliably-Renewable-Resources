@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "emptied=false": {
+      "model": "resourcenodes:block/deepslate_iron_node"
+    },
+    "emptied=true": {
+      "model": "resourcenodes:block/deepslate_empty_node"
+    }
+  }
+}

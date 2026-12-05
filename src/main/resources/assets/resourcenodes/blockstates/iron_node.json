@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "emptied=false": {
+      "model": "resourcenodes:block/iron_node"
+    },
+    "emptied=true": {
+      "model": "resourcenodes:block/empty_node"
+    }
+  }
+}

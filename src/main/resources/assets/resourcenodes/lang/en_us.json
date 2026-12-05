@@ -2,6 +2,8 @@
   "itemGroup.resourcenodes": "Example Mod Tab",
   "block.resourcenodes.example_block": "Example Block",
   "item.resourcenodes.example_item": "Example Item",
+  "block.resourcenodes.iron_node": "Iron Node",
+  "block.resourcenodes.deepslate_iron_node": "Deepslate Iron Node",
 
   "resourcenodes.configuration.title": "Resource Nodes Configs",
   "resourcenodes.configuration.section.resourcenodes.common.toml": "Resource Nodes Configs",
