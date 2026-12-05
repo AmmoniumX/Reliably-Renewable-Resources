@@ -21,11 +21,11 @@ public enum NodeType implements StringRepresentable {
     public static final Codec<NodeType> CODEC = StringRepresentable.fromEnum(NodeType::values);
 
     private final String name;
-    private final int particleColor;
+    private final int color;
 
-    NodeType(String name, int particleColor) {
+    NodeType(String name, int color) {
         this.name = name;
-        this.particleColor = particleColor;
+        this.color = color;
     }
 
     @Override
@@ -33,8 +33,8 @@ public enum NodeType implements StringRepresentable {
         return this.name;
     }
 
-    /** RGB color of the dust particles given off while a node of this type is being mined. */
-    public int particleColor() {
-        return this.particleColor;
+    /** RGB color of this type's mining dust particles and scanner markers. */
+    public int color() {
+        return this.color;
     }
 }

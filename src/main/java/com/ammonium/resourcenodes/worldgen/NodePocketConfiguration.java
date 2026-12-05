@@ -12,7 +12,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfigur
  * Configuration of a {@link NodePocketFeature}.
  *
  * @param nodeType  the ore every node in the pocket is made of
- * @param nodeCount how many nodes line the pocket's walls
+ * @param nodeCount how many nodes the pocket places on its shell
  */
 public record NodePocketConfiguration(NodeType nodeType, IntProvider nodeCount) implements FeatureConfiguration {
     public static final Codec<NodePocketConfiguration> CODEC = RecordCodecBuilder.create(i -> i.group(

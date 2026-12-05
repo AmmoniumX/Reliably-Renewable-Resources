@@ -28,7 +28,7 @@ public class ResourceNodeClientExtensions implements IClientBlockExtensions {
                 && !ResourceNodeBlock.isEmptied(state)
                 && target instanceof BlockHitResult blockHit
                 && level.getRandom().nextFloat() < PARTICLE_CHANCE) {
-            spawnDust(level, blockHit.getBlockPos(), new DustParticleOptions(node.getParticleColor(), 1.0F));
+            spawnDust(level, blockHit.getBlockPos(), new DustParticleOptions(node.getNodeType().color(), 1.0F));
         }
         // Keep the vanilla block crack particles as well.
         return false;

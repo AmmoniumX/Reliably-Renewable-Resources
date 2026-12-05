@@ -6,6 +6,7 @@ import com.mojang.logging.LogUtils;
 
 import com.ammonium.resourcenodes.block.NodeBlocks;
 import com.ammonium.resourcenodes.item.NodeActivatorItem;
+import com.ammonium.resourcenodes.item.ScannerToolItem;
 import com.ammonium.resourcenodes.worldgen.NodePocketFeature;
 
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -47,7 +48,10 @@ public class ResourceNodes {
     // Turns inactive (world generated) nodes into renewable ones
     public static final DeferredItem<NodeActivatorItem> NODE_ACTIVATOR = ITEMS.registerItem("node_activator", NodeActivatorItem::new);
 
-    // Hollow cave pockets lined with inactive nodes, placed by world generation
+    // Marks nearby node deposits on the locator bar
+    public static final DeferredItem<ScannerToolItem> SCANNER_TOOL = ITEMS.registerItem("scanner_tool", ScannerToolItem::new, p -> p.stacksTo(1));
+
+    // Clusters of inactive nodes in the rock, placed by world generation
     public static final DeferredHolder<Feature<?>, NodePocketFeature> NODE_POCKET = FEATURES.register("node_pocket", NodePocketFeature::new);
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
@@ -73,6 +77,7 @@ public class ResourceNodes {
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+        modContainer.registerConfig(ModConfig.Type.SERVER, ServerConfig.SPEC);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
@@ -95,6 +100,7 @@ public class ResourceNodes {
         }
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(NODE_ACTIVATOR);
+            event.accept(SCANNER_TOOL);
         }
     }
 

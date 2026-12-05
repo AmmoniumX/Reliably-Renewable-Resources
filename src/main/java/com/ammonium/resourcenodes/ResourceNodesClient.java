@@ -1,8 +1,13 @@
 package com.ammonium.resourcenodes;
 
+import com.ammonium.resourcenodes.client.DepositMarkers;
+import com.ammonium.resourcenodes.client.DepositScanner;
+import com.ammonium.resourcenodes.client.DepositWaypointLayer;
 import com.ammonium.resourcenodes.client.ResourceNodeClientExtensions;
+import com.ammonium.resourcenodes.item.ScannerToolItem;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -10,9 +15,13 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 // This class will not load on dedicated servers. Accessing client side code from here is safe.
@@ -25,6 +34,8 @@ public class ResourceNodesClient {
         // The config screen is accessed by going to the Mods screen > clicking on your mod > clicking on config.
         // Do not forget to add translations for your config options to the en_us.json file.
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+
+        ScannerToolItem.setClientScanner(DepositScanner::scanAndMark);
     }
 
     @SubscribeEvent
@@ -37,5 +48,20 @@ public class ResourceNodesClient {
     @SubscribeEvent
     static void registerClientExtensions(RegisterClientExtensionsEvent event) {
         event.registerBlock(new ResourceNodeClientExtensions(), ResourceNodes.NODES.blocks().stream().map(DeferredBlock::get).toArray(Block[]::new));
+    }
+
+    @SubscribeEvent
+    static void registerGuiLayers(RegisterGuiLayersEvent event) {
+        event.registerAbove(VanillaGuiLayers.CROSSHAIR, Identifier.fromNamespaceAndPath(ResourceNodes.MODID, "deposit_waypoints"), new DepositWaypointLayer());
+    }
+
+    @SubscribeEvent
+    static void onClientTick(ClientTickEvent.Post event) {
+        DepositMarkers.tick();
+    }
+
+    @SubscribeEvent
+    static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+        DepositMarkers.clear();
     }
 }

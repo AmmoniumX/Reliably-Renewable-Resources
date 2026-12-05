@@ -34,7 +34,7 @@ import net.minecraft.world.level.material.PushReaction;
  * and refills on its next random tick. Creative players can still remove any node entirely.
  * <p>
  * A node placed by a player starts out full. While being mined (unless emptied), it gives off dust
- * particles in its type's particle color, like redstone ore.
+ * particles in its type's color, like redstone ore.
  */
 public class ResourceNodeBlock extends Block {
     public static final MapCodec<ResourceNodeBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -68,10 +68,6 @@ public class ResourceNodeBlock extends Block {
 
     public NodeType getNodeType() {
         return this.nodeType;
-    }
-
-    public int getParticleColor() {
-        return this.nodeType.particleColor();
     }
 
     public static NodeState getNodeState(BlockState state) {

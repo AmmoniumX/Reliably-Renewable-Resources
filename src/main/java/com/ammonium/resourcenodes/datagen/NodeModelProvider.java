@@ -48,10 +48,15 @@ class NodeModelProvider extends ModelProvider {
             }
         }
 
-        Item activator = ResourceNodes.NODE_ACTIVATOR.get();
+        stickModel(itemModels, ResourceNodes.NODE_ACTIVATOR.get());
+        stickModel(itemModels, ResourceNodes.SCANNER_TOOL.get());
+    }
+
+    /** Gives the item a handheld model with the vanilla stick texture, as a placeholder. */
+    private static void stickModel(ItemModelGenerators itemModels, Item item) {
         Material stick = new Material(Identifier.withDefaultNamespace("item/stick"));
-        itemModels.itemModelOutput.accept(activator, ItemModelUtils.plainModel(
-                ModelTemplates.FLAT_HANDHELD_ITEM.create(activator, TextureMapping.layer0(stick), itemModels.modelOutput)));
+        itemModels.itemModelOutput.accept(item, ItemModelUtils.plainModel(
+                ModelTemplates.FLAT_HANDHELD_ITEM.create(item, TextureMapping.layer0(stick), itemModels.modelOutput)));
     }
 
     /** Creates a {@code cube_all} block model named after, and textured with, {@code block/<path>}. */

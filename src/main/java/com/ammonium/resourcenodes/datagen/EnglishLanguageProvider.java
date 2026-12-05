@@ -23,6 +23,9 @@ class EnglishLanguageProvider extends LanguageProvider {
         }
 
         this.add(ResourceNodes.NODE_ACTIVATOR.get(), "Node Activator");
+        this.add(ResourceNodes.SCANNER_TOOL.get(), "Scanner Tool");
+        this.add("message.resourcenodes.scanner_tool.found_one", "Found %s deposit within %s blocks");
+        this.add("message.resourcenodes.scanner_tool.found", "Found %s deposits within %s blocks");
 
         this.add("resourcenodes.configuration.title", "Resource Nodes Configs");
         this.add("resourcenodes.configuration.section.resourcenodes.common.toml", "Resource Nodes Configs");
@@ -31,6 +34,13 @@ class EnglishLanguageProvider extends LanguageProvider {
         this.add("resourcenodes.configuration.logDirtBlock", "Log Dirt Block");
         this.add("resourcenodes.configuration.magicNumberIntroduction", "Magic Number Text");
         this.add("resourcenodes.configuration.magicNumber", "Magic Number");
+
+        this.add("resourcenodes.configuration.section.resourcenodes.server.toml", "Resource Nodes Server Configs");
+        this.add("resourcenodes.configuration.section.resourcenodes.server.toml.title", "Resource Nodes Server Configs");
+        this.add("resourcenodes.configuration.scannerRadius", "Scanner Radius");
+        this.add("resourcenodes.configuration.scannerMarkerDuration", "Scanner Marker Duration");
+        this.add("resourcenodes.configuration.scannerWaypointDistance", "Scanner Waypoint Distance");
+        this.add("resourcenodes.configuration.scannerCooldown", "Scanner Cooldown");
     }
 
     private static String variantPrefix(NodeVariant variant) {

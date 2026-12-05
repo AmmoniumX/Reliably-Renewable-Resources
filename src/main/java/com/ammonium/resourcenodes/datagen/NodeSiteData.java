@@ -15,7 +15,7 @@ import net.minecraft.world.level.biome.Biome;
  * @param rarity    a pocket generates on average once every this many chunks
  * @param minY      lowest Y the pocket's center can be at
  * @param maxY      highest Y the pocket's center can be at
- * @param nodeCount how many nodes line each pocket
+ * @param nodeCount how many nodes each pocket places
  * @param biomes    biomes the pocket generates in
  */
 record NodeSiteData(int rarity, int minY, int maxY, IntProvider nodeCount, TagKey<Biome> biomes) {
