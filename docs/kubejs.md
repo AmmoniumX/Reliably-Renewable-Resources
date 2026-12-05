@@ -50,8 +50,9 @@ of the built-in types (`coal`, `iron`, `copper`, `gold`, `redstone`, `emerald`, 
 Without a texture, a node uses the mod's stone or deepslate node texture with the ore spots tinted
 in `color`. Emptied nodes always use the mod's shared empty node textures.
 
-A node with a mistake (no color, no drop, an unknown option) is reported in
-`logs/kubejs/startup.log` and not added. A drop item that doesn't exist is reported in
+A node with a mistake (no color, no drop, an unknown option) is not added and is reported as a
+startup script error in `logs/kubejs/startup.log`. Like any KubeJS startup error, this stops the
+game from loading until the script is fixed. A drop item that doesn't exist is reported in
 `logs/kubejs/server.log`, and the node then drops nothing.
 
 The generated loot tables (`resourcenodes:blocks/<block id>`) can be replaced like any other, for
@@ -113,4 +114,4 @@ world (`/reload` is not enough). Existing chunks keep the nodes they already hav
   feature, placed feature and NeoForge biome modifier as a built-in deposit
   (`resourcenodes:<type>_node_pocket` or `resourcenodes:<type>_node_boulder`). KubeJS's data loads
   after mod data, so these replace built-in entries of the same name. Removing a deposit replaces its
-  biome modifier with `neoforge:none`.
+  biome modifier with one that adds no features to no biomes.
