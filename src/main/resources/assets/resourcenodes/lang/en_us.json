@@ -1,0 +1,13 @@
+{
+  "itemGroup.resourcenodes": "Example Mod Tab",
+  "block.resourcenodes.example_block": "Example Block",
+  "item.resourcenodes.example_item": "Example Item",
+
+  "resourcenodes.configuration.title": "Resource Nodes Configs",
+  "resourcenodes.configuration.section.resourcenodes.common.toml": "Resource Nodes Configs",
+  "resourcenodes.configuration.section.resourcenodes.common.toml.title": "Resource Nodes Configs",
+  "resourcenodes.configuration.items": "Item List",
+  "resourcenodes.configuration.logDirtBlock": "Log Dirt Block",
+  "resourcenodes.configuration.magicNumberIntroduction": "Magic Number Text",
+  "resourcenodes.configuration.magicNumber": "Magic Number"
+}
