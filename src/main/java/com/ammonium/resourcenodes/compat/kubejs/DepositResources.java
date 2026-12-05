@@ -87,11 +87,17 @@ final class DepositResources {
     }
 
     /**
-     * Replaces the deposit's biome modifier with one that does nothing. The configured and placed
-     * features of built-in deposits stay registered but are no longer added to any biome.
+     * Replaces the deposit's biome modifier with one that does nothing: it adds no features to no
+     * biomes (NeoForge has no empty biome modifier type). The configured and placed features of
+     * built-in deposits stay registered but are no longer added to any biome.
      */
     private static void remove(KubeDataGenerator generator, DepositKind kind, NodeType type) {
-        generator.json(kind.entryId(type).withPrefix("neoforge/biome_modifier/"), typeOnly("neoforge:none"));
+        JsonObject biomeModifier = new JsonObject();
+        biomeModifier.addProperty("type", "neoforge:add_features");
+        biomeModifier.add("biomes", new JsonArray());
+        biomeModifier.add("features", new JsonArray());
+        biomeModifier.addProperty("step", kind.step());
+        generator.json(kind.entryId(type).withPrefix("neoforge/biome_modifier/"), biomeModifier);
     }
 
     private static JsonObject typeOnly(String type) {
