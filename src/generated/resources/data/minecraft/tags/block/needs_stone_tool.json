@@ -1,0 +1,10 @@
+{
+  "values": [
+    "resourcenodes:iron_node",
+    "resourcenodes:deepslate_iron_node",
+    "resourcenodes:copper_node",
+    "resourcenodes:deepslate_copper_node",
+    "resourcenodes:lapis_node",
+    "resourcenodes:deepslate_lapis_node"
+  ]
+}

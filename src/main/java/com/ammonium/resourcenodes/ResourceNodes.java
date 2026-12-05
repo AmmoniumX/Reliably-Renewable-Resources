@@ -4,17 +4,12 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
-import com.ammonium.resourcenodes.block.ResourceNodeBlock;
+import com.ammonium.resourcenodes.block.NodeBlocks;
 import com.ammonium.resourcenodes.item.NodeActivatorItem;
 
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
-import net.minecraft.world.level.material.MapColor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -25,7 +20,6 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
-import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -41,22 +35,8 @@ public class ResourceNodes {
     // Create a Deferred Register to hold Items which will all be registered under the "resourcenodes" namespace
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
 
-    // Iron nodes: drop raw iron like iron ore, then stay in the world as unbreakable emptied nodes until they refill
-    private static final int IRON_PARTICLE_COLOR = 0xD8AF93;
-    public static final DeferredBlock<ResourceNodeBlock> IRON_NODE = BLOCKS.registerBlock("iron_node", p -> new ResourceNodeBlock(IRON_PARTICLE_COLOR, p), p -> p
-            .mapColor(MapColor.STONE)
-            .instrument(NoteBlockInstrument.BASEDRUM)
-            .sound(SoundType.STONE)
-            .requiresCorrectToolForDrops()
-            .strength(3.0F, 3.0F));
-    public static final DeferredItem<BlockItem> IRON_NODE_ITEM = ITEMS.registerSimpleBlockItem("iron_node", IRON_NODE);
-    public static final DeferredBlock<ResourceNodeBlock> DEEPSLATE_IRON_NODE = BLOCKS.registerBlock("deepslate_iron_node", p -> new ResourceNodeBlock(IRON_PARTICLE_COLOR, p), p -> p
-            .mapColor(MapColor.DEEPSLATE)
-            .instrument(NoteBlockInstrument.BASEDRUM)
-            .sound(SoundType.DEEPSLATE)
-            .requiresCorrectToolForDrops()
-            .strength(4.5F, 3.0F));
-    public static final DeferredItem<BlockItem> DEEPSLATE_IRON_NODE_ITEM = ITEMS.registerSimpleBlockItem("deepslate_iron_node", DEEPSLATE_IRON_NODE);
+    // Ore nodes: drop the vanilla ore's loot, then stay in the world as unbreakable emptied nodes until they refill
+    public static final NodeBlocks NODES = NodeBlocks.register(BLOCKS, ITEMS);
 
     // Turns inactive (world generated) nodes into renewable ones
     public static final DeferredItem<NodeActivatorItem> NODE_ACTIVATOR = ITEMS.registerItem("node_activator", NodeActivatorItem::new);
@@ -100,8 +80,7 @@ public class ResourceNodes {
     // Add the mod's blocks and items to the vanilla creative tabs
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
-            event.accept(IRON_NODE_ITEM);
-            event.accept(DEEPSLATE_IRON_NODE_ITEM);
+            NODES.items().forEach(event::accept);
         }
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(NODE_ACTIVATOR);

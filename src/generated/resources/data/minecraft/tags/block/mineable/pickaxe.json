@@ -1,0 +1,20 @@
+{
+  "values": [
+    "resourcenodes:coal_node",
+    "resourcenodes:deepslate_coal_node",
+    "resourcenodes:iron_node",
+    "resourcenodes:deepslate_iron_node",
+    "resourcenodes:copper_node",
+    "resourcenodes:deepslate_copper_node",
+    "resourcenodes:gold_node",
+    "resourcenodes:deepslate_gold_node",
+    "resourcenodes:redstone_node",
+    "resourcenodes:deepslate_redstone_node",
+    "resourcenodes:emerald_node",
+    "resourcenodes:deepslate_emerald_node",
+    "resourcenodes:lapis_node",
+    "resourcenodes:deepslate_lapis_node",
+    "resourcenodes:diamond_node",
+    "resourcenodes:deepslate_diamond_node"
+  ]
+}

@@ -1,0 +1,42 @@
+package com.ammonium.resourcenodes.datagen;
+
+import com.ammonium.resourcenodes.ResourceNodes;
+import com.ammonium.resourcenodes.block.NodeType;
+import com.ammonium.resourcenodes.block.NodeVariant;
+
+import net.minecraft.data.PackOutput;
+import net.neoforged.neoforge.common.data.LanguageProvider;
+
+/** Generates {@code en_us.json}. Every translation of the mod lives here. */
+class EnglishLanguageProvider extends LanguageProvider {
+    EnglishLanguageProvider(PackOutput output) {
+        super(output, ResourceNodes.MODID, "en_us");
+    }
+
+    @Override
+    protected void addTranslations() {
+        for (NodeType type : NodeType.values()) {
+            String typeName = NodeTypeData.of(type).displayName();
+            for (NodeVariant variant : NodeVariant.values()) {
+                this.add(ResourceNodes.NODES.get(type, variant).get(), variantPrefix(variant) + typeName + " Node");
+            }
+        }
+
+        this.add(ResourceNodes.NODE_ACTIVATOR.get(), "Node Activator");
+
+        this.add("resourcenodes.configuration.title", "Resource Nodes Configs");
+        this.add("resourcenodes.configuration.section.resourcenodes.common.toml", "Resource Nodes Configs");
+        this.add("resourcenodes.configuration.section.resourcenodes.common.toml.title", "Resource Nodes Configs");
+        this.add("resourcenodes.configuration.items", "Item List");
+        this.add("resourcenodes.configuration.logDirtBlock", "Log Dirt Block");
+        this.add("resourcenodes.configuration.magicNumberIntroduction", "Magic Number Text");
+        this.add("resourcenodes.configuration.magicNumber", "Magic Number");
+    }
+
+    private static String variantPrefix(NodeVariant variant) {
+        return switch (variant) {
+            case STONE -> "";
+            case DEEPSLATE -> "Deepslate ";
+        };
+    }
+}

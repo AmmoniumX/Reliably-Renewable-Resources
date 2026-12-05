@@ -2,7 +2,6 @@ package com.ammonium.resourcenodes.block;
 
 import org.jspecify.annotations.Nullable;
 
-import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -24,7 +23,7 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.PushReaction;
 
 /**
- * An ore node, see {@link NodeState} for its states.
+ * An ore node of a given {@link NodeType}, see {@link NodeState} for its states.
  * <p>
  * An {@link NodeState#INACTIVE inactive} node (placed by world generation) behaves like a tougher
  * ore: it takes twice as long to mine, drops extra loot and is removed when broken.
@@ -35,11 +34,11 @@ import net.minecraft.world.level.material.PushReaction;
  * and refills on its next random tick. Creative players can still remove any node entirely.
  * <p>
  * A node placed by a player starts out full. While being mined (unless emptied), it gives off dust
- * particles in its {@link #getParticleColor() particle color}, like redstone ore.
+ * particles in its type's particle color, like redstone ore.
  */
 public class ResourceNodeBlock extends Block {
     public static final MapCodec<ResourceNodeBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-            Codec.INT.fieldOf("particle_color").forGetter(ResourceNodeBlock::getParticleColor),
+            NodeType.CODEC.fieldOf("node_type").forGetter(ResourceNodeBlock::getNodeType),
             propertiesCodec()
     ).apply(i, ResourceNodeBlock::new));
     public static final EnumProperty<NodeState> NODE_STATE = EnumProperty.create("node_state", NodeState.class);
@@ -49,12 +48,11 @@ public class ResourceNodeBlock extends Block {
     /** Inactive nodes take this many times longer to mine than full ones. */
     private static final float INACTIVE_BREAK_TIME_MULTIPLIER = 4.0F;
 
-    /** RGB color of the dust particles given off while the node is being mined. */
-    private final int particleColor;
+    private final NodeType nodeType;
 
-    public ResourceNodeBlock(int particleColor, BlockBehaviour.Properties properties) {
+    public ResourceNodeBlock(NodeType nodeType, BlockBehaviour.Properties properties) {
         super(properties);
-        this.particleColor = particleColor;
+        this.nodeType = nodeType;
         this.registerDefaultState(this.stateDefinition.any().setValue(NODE_STATE, NodeState.FULL));
     }
 
@@ -68,8 +66,12 @@ public class ResourceNodeBlock extends Block {
         builder.add(NODE_STATE);
     }
 
+    public NodeType getNodeType() {
+        return this.nodeType;
+    }
+
     public int getParticleColor() {
-        return this.particleColor;
+        return this.nodeType.particleColor();
     }
 
     public static NodeState getNodeState(BlockState state) {

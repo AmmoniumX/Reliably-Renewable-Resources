@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "resourcenodes:block/deepslate_coal_node"
+  }
+}
