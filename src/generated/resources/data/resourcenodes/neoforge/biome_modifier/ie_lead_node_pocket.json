@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "resourcenodes:node_type",
+      "node_type": "ie_lead"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "resourcenodes:ie_lead_node_pocket",
+  "step": "underground_structures"
+}

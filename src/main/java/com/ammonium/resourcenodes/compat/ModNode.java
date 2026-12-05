@@ -77,7 +77,7 @@ public record ModNode(Mod mod, String ore, String displayName, int color, TagKey
 
     private static final Mod MEKANISM = new Mod("mekanism", "mekanism", "mekanism");
     private static final Mod THERMAL = new Mod("thermal_foundation", "thermal", "thermal");
-    private static final Mod IMMERSIVE_ENGINEERING = new Mod("immersiveengineering", "immersiveengineering",
+    private static final Mod IMMERSIVE_ENGINEERING = new Mod("immersiveengineering", "ie",
             "immersiveengineering:block/metal/ore_%s", "immersiveengineering:block/metal/deepslate_ore_%s");
     private static final Mod CREATE = new Mod("create", "create", "create");
 

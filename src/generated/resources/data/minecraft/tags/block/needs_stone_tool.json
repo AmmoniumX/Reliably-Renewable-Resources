@@ -47,11 +47,11 @@
       "required": false
     },
     {
-      "id": "resourcenodes:immersiveengineering_aluminum_node",
+      "id": "resourcenodes:ie_aluminum_node",
       "required": false
     },
     {
-      "id": "resourcenodes:deepslate_immersiveengineering_aluminum_node",
+      "id": "resourcenodes:deepslate_ie_aluminum_node",
       "required": false
     },
     {

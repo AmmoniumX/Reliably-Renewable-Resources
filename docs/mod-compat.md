@@ -10,15 +10,15 @@ any configuration. Each node belongs to one mod and uses that mod's own ore text
 | `thermal_tin` | Thermal Foundation | 1 `#c:raw_materials/tin` | stone | 32, -16 to 96, 4–7 | 96, 4–7 |
 | `mekanism_lead` | Mekanism | 1 `#c:raw_materials/lead` | stone | 32, -40 to 40, 3–6 |  |
 | `thermal_lead` | Thermal Foundation | 1 `#c:raw_materials/lead` | iron | 32, -40 to 40, 3–6 |  |
-| `immersiveengineering_lead` | Immersive Engineering | 1 `#c:raw_materials/lead` | iron | 32, -40 to 40, 3–6 |  |
+| `ie_lead` | Immersive Engineering | 1 `#c:raw_materials/lead` | iron | 32, -40 to 40, 3–6 |  |
 | `mekanism_uranium` | Mekanism | 1 `#c:raw_materials/uranium` | iron | 40, -58 to 16, 2–4 |  |
-| `immersiveengineering_uranium` | Immersive Engineering | 1 `#c:raw_materials/uranium` | iron | 40, -58 to 16, 2–4 |  |
+| `ie_uranium` | Immersive Engineering | 1 `#c:raw_materials/uranium` | iron | 40, -58 to 16, 2–4 |  |
 | `mekanism_fluorite` | Mekanism | 2–4 `#c:gems/fluorite` | stone | 32, -58 to 24, 3–5 |  |
 | `thermal_silver` | Thermal Foundation | 1 `#c:raw_materials/silver` | iron | 36, -58 to 32, 3–5 |  |
-| `immersiveengineering_silver` | Immersive Engineering | 1 `#c:raw_materials/silver` | iron | 36, -58 to 32, 3–5 |  |
+| `ie_silver` | Immersive Engineering | 1 `#c:raw_materials/silver` | iron | 36, -58 to 32, 3–5 |  |
 | `thermal_nickel` | Thermal Foundation | 1 `#c:raw_materials/nickel` | iron | 36, -40 to 40, 3–5 |  |
-| `immersiveengineering_nickel` | Immersive Engineering | 1 `#c:raw_materials/nickel` | iron | 36, -40 to 40, 3–5 |  |
-| `immersiveengineering_aluminum` | Immersive Engineering | 1 `#c:raw_materials/aluminum` | stone | 32, 40 to 96, 4–7 | 96, 4–7 |
+| `ie_nickel` | Immersive Engineering | 1 `#c:raw_materials/nickel` | iron | 36, -40 to 40, 3–5 |  |
+| `ie_aluminum` | Immersive Engineering | 1 `#c:raw_materials/aluminum` | stone | 32, 40 to 96, 4–7 | 96, 4–7 |
 | `create_zinc` | Create | 1 `#c:raw_materials/zinc` | stone | 32, -24 to 72, 4–7 | 96, 4–7 |
 
 A node type `<type>` has the blocks `resourcenodes:<type>_node` and `resourcenodes:deepslate_<type>_node`,

@@ -17,11 +17,11 @@
       "required": false
     },
     {
-      "id": "resourcenodes:immersiveengineering_lead_node",
+      "id": "resourcenodes:ie_lead_node",
       "required": false
     },
     {
-      "id": "resourcenodes:deepslate_immersiveengineering_lead_node",
+      "id": "resourcenodes:deepslate_ie_lead_node",
       "required": false
     },
     {
@@ -33,11 +33,11 @@
       "required": false
     },
     {
-      "id": "resourcenodes:immersiveengineering_uranium_node",
+      "id": "resourcenodes:ie_uranium_node",
       "required": false
     },
     {
-      "id": "resourcenodes:deepslate_immersiveengineering_uranium_node",
+      "id": "resourcenodes:deepslate_ie_uranium_node",
       "required": false
     },
     {
@@ -49,11 +49,11 @@
       "required": false
     },
     {
-      "id": "resourcenodes:immersiveengineering_silver_node",
+      "id": "resourcenodes:ie_silver_node",
       "required": false
     },
     {
-      "id": "resourcenodes:deepslate_immersiveengineering_silver_node",
+      "id": "resourcenodes:deepslate_ie_silver_node",
       "required": false
     },
     {
@@ -65,11 +65,11 @@
       "required": false
     },
     {
-      "id": "resourcenodes:immersiveengineering_nickel_node",
+      "id": "resourcenodes:ie_nickel_node",
       "required": false
     },
     {
-      "id": "resourcenodes:deepslate_immersiveengineering_nickel_node",
+      "id": "resourcenodes:deepslate_ie_nickel_node",
       "required": false
     },
     {

@@ -1,0 +1,10 @@
+{
+  "far_distance": 128,
+  "near_distance": 24,
+  "sprites": [
+    "resourcenodes:ie_aluminum_node_0",
+    "resourcenodes:ie_aluminum_node_1",
+    "resourcenodes:ie_aluminum_node_2",
+    "resourcenodes:ie_aluminum_node_3"
+  ]
+}
