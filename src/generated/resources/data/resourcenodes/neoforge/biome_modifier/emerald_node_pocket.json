@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_mountain",
+  "features": "resourcenodes:emerald_node_pocket",
+  "step": "underground_structures"
+}

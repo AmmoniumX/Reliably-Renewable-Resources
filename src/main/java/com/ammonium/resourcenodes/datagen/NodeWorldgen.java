@@ -1,0 +1,81 @@
+package com.ammonium.resourcenodes.datagen;
+
+import java.util.List;
+
+import com.ammonium.resourcenodes.ResourceNodes;
+import com.ammonium.resourcenodes.block.NodeType;
+import com.ammonium.resourcenodes.worldgen.NodePocketConfiguration;
+
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.Registry;
+import net.minecraft.core.RegistrySetBuilder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.VerticalAnchor;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.placement.BiomeFilter;
+import net.minecraft.world.level.levelgen.placement.HeightRangePlacement;
+import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.minecraft.world.level.levelgen.placement.RarityFilter;
+import net.neoforged.neoforge.common.world.BiomeModifier;
+import net.neoforged.neoforge.common.world.BiomeModifiers;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
+/**
+ * World generation entries for node pockets. Every {@link NodeType} gets its own configured
+ * feature, placed feature and biome modifier, all named {@code <type>_node_pocket}, using the
+ * rarity and heights from {@link NodeSiteData}.
+ */
+final class NodeWorldgen {
+    private NodeWorldgen() {
+    }
+
+    static RegistrySetBuilder registrySetBuilder() {
+        return new RegistrySetBuilder()
+                .add(Registries.CONFIGURED_FEATURE, NodeWorldgen::configuredFeatures)
+                .add(Registries.PLACED_FEATURE, NodeWorldgen::placedFeatures)
+                .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, NodeWorldgen::biomeModifiers);
+    }
+
+    private static void configuredFeatures(BootstrapContext<ConfiguredFeature<?, ?>> context) {
+        for (NodeType type : NodeType.values()) {
+            NodePocketConfiguration config = new NodePocketConfiguration(type, NodeSiteData.of(type).nodeCount());
+            context.register(key(Registries.CONFIGURED_FEATURE, type), new ConfiguredFeature<>(ResourceNodes.NODE_POCKET.get(), config));
+        }
+    }
+
+    private static void placedFeatures(BootstrapContext<PlacedFeature> context) {
+        HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
+        for (NodeType type : NodeType.values()) {
+            NodeSiteData site = NodeSiteData.of(type);
+            context.register(key(Registries.PLACED_FEATURE, type), new PlacedFeature(
+                    configuredFeatures.getOrThrow(key(Registries.CONFIGURED_FEATURE, type)),
+                    List.of(
+                            RarityFilter.onAverageOnceEvery(site.rarity()),
+                            InSquarePlacement.spread(),
+                            HeightRangePlacement.uniform(VerticalAnchor.absolute(site.minY()), VerticalAnchor.absolute(site.maxY())),
+                            BiomeFilter.biome())));
+        }
+    }
+
+    private static void biomeModifiers(BootstrapContext<BiomeModifier> context) {
+        HolderGetter<Biome> biomes = context.lookup(Registries.BIOME);
+        HolderGetter<PlacedFeature> placedFeatures = context.lookup(Registries.PLACED_FEATURE);
+        for (NodeType type : NodeType.values()) {
+            context.register(key(NeoForgeRegistries.Keys.BIOME_MODIFIERS, type), new BiomeModifiers.AddFeaturesBiomeModifier(
+                    biomes.getOrThrow(NodeSiteData.of(type).biomes()),
+                    HolderSet.direct(placedFeatures.getOrThrow(key(Registries.PLACED_FEATURE, type))),
+                    GenerationStep.Decoration.UNDERGROUND_STRUCTURES));
+        }
+    }
+
+    private static <T> ResourceKey<T> key(ResourceKey<? extends Registry<T>> registry, NodeType type) {
+        return ResourceKey.create(registry, Identifier.fromNamespaceAndPath(ResourceNodes.MODID, type.getSerializedName() + "_node_pocket"));
+    }
+}

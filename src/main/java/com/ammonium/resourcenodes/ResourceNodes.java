@@ -6,10 +6,13 @@ import com.mojang.logging.LogUtils;
 
 import com.ammonium.resourcenodes.block.NodeBlocks;
 import com.ammonium.resourcenodes.item.NodeActivatorItem;
+import com.ammonium.resourcenodes.worldgen.NodePocketFeature;
 
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -20,6 +23,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -34,12 +38,17 @@ public class ResourceNodes {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
     // Create a Deferred Register to hold Items which will all be registered under the "resourcenodes" namespace
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
+    // Create a Deferred Register to hold world generation Features which will all be registered under the "resourcenodes" namespace
+    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, MODID);
 
     // Ore nodes: drop the vanilla ore's loot, then stay in the world as unbreakable emptied nodes until they refill
     public static final NodeBlocks NODES = NodeBlocks.register(BLOCKS, ITEMS);
 
     // Turns inactive (world generated) nodes into renewable ones
     public static final DeferredItem<NodeActivatorItem> NODE_ACTIVATOR = ITEMS.registerItem("node_activator", NodeActivatorItem::new);
+
+    // Hollow cave pockets lined with inactive nodes, placed by world generation
+    public static final DeferredHolder<Feature<?>, NodePocketFeature> NODE_POCKET = FEATURES.register("node_pocket", NodePocketFeature::new);
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
@@ -51,6 +60,8 @@ public class ResourceNodes {
         BLOCKS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so items get registered
         ITEMS.register(modEventBus);
+        // Register the Deferred Register to the mod event bus so features get registered
+        FEATURES.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (ResourceNodes) to respond directly to events.
