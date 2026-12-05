@@ -1,9 +1,12 @@
 {
   "variants": {
-    "emptied=false": {
+    "node_state=inactive": {
       "model": "resourcenodes:block/iron_node"
     },
-    "emptied=true": {
+    "node_state=full": {
+      "model": "resourcenodes:block/iron_node"
+    },
+    "node_state=emptied": {
       "model": "resourcenodes:block/empty_node"
     }
   }
