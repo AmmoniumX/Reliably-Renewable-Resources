@@ -26,6 +26,11 @@ class EnglishLanguageProvider extends LanguageProvider {
         this.add(ResourceNodes.SCANNER_TOOL.get(), "Scanner Tool");
         this.add("message.resourcenodes.scanner_tool.found_one", "Found %s deposit within %s blocks");
         this.add("message.resourcenodes.scanner_tool.found", "Found %s deposits within %s blocks");
+        this.add("message.resourcenodes.node.activated", "%s activated");
+        this.add("message.resourcenodes.node.deactivated", "%s deactivated");
+        this.add("message.resourcenodes.node.cannot_deactivate_emptied", "An emptied node can't be deactivated until it refills");
+        this.add("book.resourcenodes.field_guide.name", "Resource Nodes Field Guide");
+        this.add("book.resourcenodes.field_guide.landing", "A guide to $(item)Resource Nodes$(): renewable ore deposits that can be mined again and again once activated.");
 
         this.add("resourcenodes.configuration.title", "Resource Nodes Configs");
         this.add("resourcenodes.configuration.section.resourcenodes.common.toml", "Resource Nodes Configs");

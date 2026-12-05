@@ -6,8 +6,14 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -19,19 +25,24 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.phys.BlockHitResult;
 
 /**
  * An ore node of a given {@link NodeType}, see {@link NodeState} for its states.
  * <p>
  * An {@link NodeState#INACTIVE inactive} node (placed by world generation) behaves like a tougher
- * ore: it takes twice as long to mine, drops extra loot and is removed when broken.
+ * ore: it takes {@value #INACTIVE_BREAK_TIME_MULTIPLIER} times as long to mine, drops extra loot and
+ * is removed when broken.
  * <p>
  * An activated node never disappears from the world. Mining a {@link NodeState#FULL full} node
  * drops its loot table and leaves the block in place as {@link NodeState#EMPTIED emptied}. An
  * emptied node is unbreakable for survival players, explosions, mobs and pistons, like bedrock,
  * and refills on its next random tick. Creative players can still remove any node entirely.
+ * <p>
+ * Shift right-clicking a full node turns it back into an inactive one (see {@link #tryDeactivate}).
  * <p>
  * A node placed by a player starts out full. While being mined (unless emptied), it gives off dust
  * particles in its type's color, like redstone ore.
@@ -47,6 +58,8 @@ public class ResourceNodeBlock extends Block {
     private static final float EMPTIED_EXPLOSION_RESISTANCE = 3_600_000.0F;
     /** Inactive nodes take this many times longer to mine than full ones. */
     private static final float INACTIVE_BREAK_TIME_MULTIPLIER = 4.0F;
+    /** How many dust particles appear on each uncovered face of a node when it is activated or deactivated. */
+    private static final int ACTIVATION_PARTICLES_PER_FACE = 6;
 
     private final NodeType nodeType;
 
@@ -91,6 +104,68 @@ public class ResourceNodeBlock extends Block {
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (isEmptied(state)) {
             level.setBlock(pos, state.setValue(NODE_STATE, NodeState.FULL), Block.UPDATE_ALL);
+        }
+    }
+
+    /** Shift right-clicking with an empty hand deactivates the node. Holding an item, the item handles it instead. */
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        return player.isSecondaryUseActive() ? tryDeactivate(state, level, pos, player) : InteractionResult.PASS;
+    }
+
+    /**
+     * Turns a full node back into an inactive one. Emptied nodes cannot be deactivated: an inactive
+     * node drops full loot when mined, so deactivating an emptied node would refill it instantly.
+     * Returns {@link InteractionResult#PASS} for inactive nodes, which have nothing to deactivate.
+     */
+    public static InteractionResult tryDeactivate(BlockState state, Level level, BlockPos pos, Player player) {
+        switch (getNodeState(state)) {
+            case INACTIVE -> {
+                return InteractionResult.PASS;
+            }
+            case EMPTIED -> {
+                if (!level.isClientSide()) {
+                    player.sendOverlayMessage(Component.translatable("message.resourcenodes.node.cannot_deactivate_emptied"));
+                }
+                return InteractionResult.FAIL;
+            }
+            case FULL -> {
+                setActivation(state, level, pos, player, NodeState.INACTIVE, SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), "message.resourcenodes.node.deactivated");
+                return InteractionResult.SUCCESS;
+            }
+        }
+        throw new IllegalStateException("Unknown node state " + getNodeState(state));
+    }
+
+    /**
+     * Turns an inactive node into a full one. Returns {@link InteractionResult#PASS} for nodes that
+     * are already active.
+     */
+    public static InteractionResult tryActivate(BlockState state, Level level, BlockPos pos, @Nullable Player player) {
+        if (isActive(state)) {
+            return InteractionResult.PASS;
+        }
+        setActivation(state, level, pos, player, NodeState.FULL, SoundEvents.RESPAWN_ANCHOR_CHARGE, "message.resourcenodes.node.activated");
+        return InteractionResult.SUCCESS;
+    }
+
+    /**
+     * Sets an activated or deactivated node's new state, with a sound, a burst of the node's dust
+     * particles (see {@link NodeParticles}) and a chat message to the player.
+     */
+    private static void setActivation(BlockState state, Level level, BlockPos pos, @Nullable Player player, NodeState newState,
+            SoundEvent sound, String messageKey) {
+        BlockState changed = state.setValue(NODE_STATE, newState);
+        level.setBlock(pos, changed, Block.UPDATE_ALL_IMMEDIATE);
+        level.playSound(player, pos, sound, SoundSource.BLOCKS, 1.0F, 1.0F);
+        level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, changed));
+        if (level instanceof ServerLevel serverLevel) {
+            DustParticleOptions dust = NodeParticles.dust(((ResourceNodeBlock) state.getBlock()).getNodeType());
+            NodeParticles.forEachFacePoint(level, pos, level.getRandom(), ACTIVATION_PARTICLES_PER_FACE,
+                    point -> serverLevel.sendParticles(dust, point.x, point.y, point.z, 1, 0.0, 0.0, 0.0, 0.0));
+            if (player != null) {
+                player.sendSystemMessage(Component.translatable(messageKey, state.getBlock().getName()));
+            }
         }
     }
 
