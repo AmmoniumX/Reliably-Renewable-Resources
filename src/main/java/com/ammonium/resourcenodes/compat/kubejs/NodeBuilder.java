@@ -15,7 +15,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 
 /**
- * Describes one node type in a {@code ResourceNodesEvents.registerNodes} startup script. Every
+ * Describes one node type in a {@code ReliablyRenewableEvents.registerNodes} startup script. Every
  * method returns the builder, so calls can be chained:
  *
  * <pre>{@code

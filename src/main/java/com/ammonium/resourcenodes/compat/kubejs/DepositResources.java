@@ -11,7 +11,7 @@ import dev.latvian.mods.kubejs.generator.KubeDataGenerator;
 import dev.latvian.mods.kubejs.script.ScriptType;
 
 /**
- * Turns the changes of a {@code ResourceNodesEvents.deposits} script into world generation data,
+ * Turns the changes of a {@code ReliablyRenewableEvents.deposits} script into world generation data,
  * in the same shape as the datagen output for the built-in deposits. KubeJS's generated data pack
  * loads after the mods' data, so its entries replace the built-in ones of the same name.
  */
@@ -21,11 +21,11 @@ final class DepositResources {
 
     /** Posts the deposits event to the server scripts and writes what they changed. */
     static void generate(KubeDataGenerator generator) {
-        if (!ResourceNodesEvents.DEPOSITS.hasListeners()) {
+        if (!ReliablyRenewableEvents.DEPOSITS.hasListeners()) {
             return;
         }
         DepositsKubeEvent event = new DepositsKubeEvent();
-        ResourceNodesEvents.DEPOSITS.post(ScriptType.SERVER, event);
+        ReliablyRenewableEvents.DEPOSITS.post(ScriptType.SERVER, event);
         event.changes().forEach((kind, changes) -> {
             for (Map.Entry<NodeType, Optional<DepositBuilder<?>>> change : changes.entrySet()) {
                 NodeType type = change.getKey();

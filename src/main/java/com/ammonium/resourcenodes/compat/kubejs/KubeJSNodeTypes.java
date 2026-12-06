@@ -12,11 +12,11 @@ public final class KubeJSNodeTypes {
     private KubeJSNodeTypes() {
     }
 
-    /** Posts {@code ResourceNodesEvents.registerNodes} to the startup scripts and registers the node types they create. */
+    /** Posts {@code ReliablyRenewableEvents.registerNodes} to the startup scripts and registers the node types they create. */
     public static void register() {
         RegisterNodesKubeEvent event = new RegisterNodesKubeEvent();
-        if (ResourceNodesEvents.REGISTER_NODES.hasListeners()) {
-            ResourceNodesEvents.REGISTER_NODES.post(ScriptType.STARTUP, event);
+        if (ReliablyRenewableEvents.REGISTER_NODES.hasListeners()) {
+            ReliablyRenewableEvents.REGISTER_NODES.post(ScriptType.STARTUP, event);
         }
         for (NodeBuilder builder : event.builders()) {
             try {

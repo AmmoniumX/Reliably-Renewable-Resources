@@ -8,13 +8,13 @@ import com.ammonium.resourcenodes.block.NodeType;
 import dev.latvian.mods.kubejs.event.KubeEvent;
 
 /**
- * {@code ResourceNodesEvents.registerNodes}, a startup script event that adds node types. Each
+ * {@code ReliablyRenewableEvents.registerNodes}, a startup script event that adds node types. Each
  * type gets a stone and a deepslate node block and item, a loot table, tool tags, models and
  * scanner icons. Where the new nodes generate is set separately, in the server script event
- * {@code ResourceNodesEvents.deposits} (see {@link DepositsKubeEvent}).
+ * {@code ReliablyRenewableEvents.deposits} (see {@link DepositsKubeEvent}).
  *
  * <pre>{@code
- * ResourceNodesEvents.registerNodes(event => {
+ * ReliablyRenewableEvents.registerNodes(event => {
  *     event.create('osmium').color(0x9FB7C9).drop('mekanism:raw_osmium')
  * })
  * }</pre>

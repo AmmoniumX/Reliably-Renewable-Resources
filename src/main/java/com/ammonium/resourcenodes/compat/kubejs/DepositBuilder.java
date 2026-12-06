@@ -3,7 +3,7 @@ package com.ammonium.resourcenodes.compat.kubejs;
 import net.minecraft.resources.Identifier;
 
 /**
- * Settings shared by both kinds of deposit in a {@code ResourceNodesEvents.deposits} script. Every
+ * Settings shared by both kinds of deposit in a {@code ReliablyRenewableEvents.deposits} script. Every
  * method returns the builder, so calls can be chained.
  */
 public abstract class DepositBuilder<B extends DepositBuilder<B>> {

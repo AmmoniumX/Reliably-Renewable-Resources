@@ -5,8 +5,8 @@ change where nodes generate. There are two events, used in two different script 
 
 | Event | Folder | Does | Applies |
 |---|---|---|---|
-| `ResourceNodesEvents.registerNodes` | `kubejs/startup_scripts` | Adds node types: blocks, items, drops, textures | After a full game restart |
-| `ResourceNodesEvents.deposits` | `kubejs/server_scripts` | Adds, replaces and removes deposits (world generation) of any node type | When a world loads, in chunks generated from then on |
+| `ReliablyRenewableEvents.registerNodes` | `kubejs/startup_scripts` | Adds node types: blocks, items, drops, textures | After a full game restart |
+| `ReliablyRenewableEvents.deposits` | `kubejs/server_scripts` | Adds, replaces and removes deposits (world generation) of any node type | When a world loads, in chunks generated from then on |
 
 The two are separate because node blocks can only be registered while the game starts, while
 deposits are world generation data that can differ between worlds. A node type does not need any
@@ -18,7 +18,7 @@ Clients joining a server need the same startup scripts as the server, as with an
 
 ```js
 // kubejs/startup_scripts/resource_nodes.js
-ResourceNodesEvents.registerNodes(event => {
+ReliablyRenewableEvents.registerNodes(event => {
   event.create('osmium')
     .displayName('Osmium')
     .color(0x9FB7C9)
@@ -63,7 +63,7 @@ example with a data pack or KubeJS loot events.
 
 ```js
 // kubejs/server_scripts/resource_nodes.js
-ResourceNodesEvents.deposits(event => {
+ReliablyRenewableEvents.deposits(event => {
   // Underground pockets and surface boulders for a script-defined type
   event.pocket('osmium', pocket => pocket.rarity(32).height(-24, 56).nodes(4, 7))
   event.boulder('osmium', boulder => boulder.rarity(96).biomes('#minecraft:is_forest'))

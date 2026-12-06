@@ -11,12 +11,12 @@ import com.ammonium.resourcenodes.block.NodeType;
 import dev.latvian.mods.kubejs.event.KubeEvent;
 
 /**
- * {@code ResourceNodesEvents.deposits}, a server script event that adds, replaces and removes where
+ * {@code ReliablyRenewableEvents.deposits}, a server script event that adds, replaces and removes where
  * nodes generate. Works for built-in node types and for types added in
- * {@code ResourceNodesEvents.registerNodes}.
+ * {@code ReliablyRenewableEvents.registerNodes}.
  *
  * <pre>{@code
- * ResourceNodesEvents.deposits(event => {
+ * ReliablyRenewableEvents.deposits(event => {
  *     event.pocket('osmium', pocket => pocket.rarity(32).height(-24, 56).nodes(4, 7))
  *     event.boulder('osmium', boulder => boulder.rarity(96))
  *     event.removeBoulder('iron')
