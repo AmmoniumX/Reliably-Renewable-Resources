@@ -1,4 +1,6 @@
 {
+  "advancements.reliablyrenewable.break_inactive_node.description": "Break a resource node without activating it first",
+  "advancements.reliablyrenewable.break_inactive_node.title": "Should've read the guide first",
   "advancements.reliablyrenewable.look_at_node.description": "Find a resource node, a renewable source of ore",
   "advancements.reliablyrenewable.look_at_node.title": "Resource Nodes",
   "block.reliablyrenewable.coal_node": "Coal Node",

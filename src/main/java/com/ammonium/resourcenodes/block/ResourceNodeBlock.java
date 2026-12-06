@@ -6,6 +6,7 @@ import java.util.List;
 import org.jspecify.annotations.Nullable;
 
 import com.ammonium.resourcenodes.ServerConfig;
+import com.ammonium.resourcenodes.advancement.NodeAdvancements;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -14,6 +15,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -225,7 +227,13 @@ public class ResourceNodeBlock extends Block {
             return super.onDestroyedByPlayer(state, level, pos, player, toolStack, willHarvest, fluid);
         }
         return switch (getNodeState(state)) {
-            case INACTIVE -> super.onDestroyedByPlayer(state, level, pos, player, toolStack, willHarvest, fluid);
+            case INACTIVE -> {
+                boolean destroyed = super.onDestroyedByPlayer(state, level, pos, player, toolStack, willHarvest, fluid);
+                if (destroyed && player instanceof ServerPlayer serverPlayer) {
+                    NodeAdvancements.BREAK_INACTIVE_NODE.get().trigger(serverPlayer);
+                }
+                yield destroyed;
+            }
             case FULL -> level.setBlock(pos, state.setValue(NODE_STATE, NodeState.EMPTIED), Block.UPDATE_ALL_IMMEDIATE);
             case EMPTIED -> false;
         };

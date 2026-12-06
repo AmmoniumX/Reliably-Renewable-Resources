@@ -1,0 +1,24 @@
+{
+  "parent": "reliablyrenewable:look_at_node",
+  "criteria": {
+    "break_inactive_node": {
+      "trigger": "reliablyrenewable:break_inactive_node"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reliablyrenewable.break_inactive_node.description"
+    },
+    "icon": {
+      "id": "minecraft:wooden_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.reliablyrenewable.break_inactive_node.title"
+    }
+  },
+  "requirements": [
+    [
+      "break_inactive_node"
+    ]
+  ]
+}

@@ -30,6 +30,8 @@ public final class NodeAdvancements {
     public static final DeferredRegister<CriterionTrigger<?>> TRIGGERS = DeferredRegister.create(Registries.TRIGGER_TYPE, ResourceNodes.MODID);
 
     public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> LOOK_AT_NODE = TRIGGERS.register("look_at_node", PlayerTrigger::new);
+    /** Fired by {@link com.ammonium.resourcenodes.block.ResourceNodeBlock} when a survival player breaks an inactive node. */
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> BREAK_INACTIVE_NODE = TRIGGERS.register("break_inactive_node", PlayerTrigger::new);
 
     private static final Identifier LOOK_AT_NODE_ADVANCEMENT = Identifier.fromNamespaceAndPath(ResourceNodes.MODID, "look_at_node");
     /** How often, in ticks, to check what a player is looking at. */

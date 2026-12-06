@@ -31,6 +31,8 @@ class EnglishLanguageProvider extends LanguageProvider {
         this.add("message.reliablyrenewable.node.cannot_deactivate_emptied", "An emptied node can't be deactivated until it refills");
         this.add("advancements.reliablyrenewable.look_at_node.title", "Resource Nodes");
         this.add("advancements.reliablyrenewable.look_at_node.description", "Find a resource node, a renewable source of ore");
+        this.add("advancements.reliablyrenewable.break_inactive_node.title", "Should've read the guide first");
+        this.add("advancements.reliablyrenewable.break_inactive_node.description", "Break a resource node without activating it first");
         this.add("book.reliablyrenewable.field_guide.name", "Resource Nodes Field Guide");
         this.add("book.reliablyrenewable.field_guide.landing", "A guide to $(item)Resource Nodes$(): renewable ore deposits that can be mined again and again once activated.");
 
