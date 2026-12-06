@@ -5,6 +5,7 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
+import com.ammonium.resourcenodes.advancement.NodeAdvancements;
 import com.ammonium.resourcenodes.block.NodeBlocks;
 import com.ammonium.resourcenodes.block.NodeType;
 import com.ammonium.resourcenodes.compat.kubejs.KubeJSNodeTypes;
@@ -78,6 +79,8 @@ public class ResourceNodes {
         ITEMS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so features get registered
         FEATURES.register(modEventBus);
+        // Register the Deferred Register to the mod event bus so advancement triggers get registered
+        NodeAdvancements.TRIGGERS.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (ResourceNodes) to respond directly to events.

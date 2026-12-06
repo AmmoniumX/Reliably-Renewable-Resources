@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "look_at_node": {
+      "trigger": "resourcenodes:look_at_node"
+    }
+  },
+  "display": {
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "translate": "advancements.resourcenodes.look_at_node.description"
+    },
+    "icon": {
+      "id": "resourcenodes:iron_node"
+    },
+    "title": {
+      "translate": "advancements.resourcenodes.look_at_node.title"
+    }
+  },
+  "requirements": [
+    [
+      "look_at_node"
+    ]
+  ]
+}

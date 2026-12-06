@@ -1,4 +1,6 @@
 {
+  "advancements.resourcenodes.look_at_node.description": "Find a resource node, a renewable source of ore",
+  "advancements.resourcenodes.look_at_node.title": "Resource Nodes",
   "block.resourcenodes.coal_node": "Coal Node",
   "block.resourcenodes.copper_node": "Copper Node",
   "block.resourcenodes.deepslate_coal_node": "Deepslate Coal Node",
