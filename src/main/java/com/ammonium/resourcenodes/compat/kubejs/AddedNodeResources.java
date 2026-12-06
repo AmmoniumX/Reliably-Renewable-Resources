@@ -140,32 +140,11 @@ final class AddedNodeResources {
 
     /** The same table {@code NodeLootSubProvider} generates for built-in nodes. */
     private static JsonObject lootTable(AddedNode node, String blockId) {
-        JsonObject inactiveCondition = new JsonObject();
-        inactiveCondition.addProperty("condition", "minecraft:block_state_property");
-        inactiveCondition.addProperty("block", MODID + ":" + blockId);
-        JsonObject properties = new JsonObject();
-        properties.addProperty(ResourceNodeBlock.NODE_STATE.getName(), NodeState.INACTIVE.getSerializedName());
-        inactiveCondition.add("properties", properties);
-
-        JsonObject inactive = dropEntry(node,
-                node.minCount() * ResourceNodeBlock.INACTIVE_MIN_DROP_MULTIPLIER, node.maxCount() * ResourceNodeBlock.INACTIVE_MAX_DROP_MULTIPLIER);
-        JsonArray conditions = new JsonArray();
-        conditions.add(inactiveCondition);
-        inactive.add("conditions", conditions);
-        JsonObject full = dropEntry(node, node.minCount(), node.maxCount());
-
-        JsonObject alternatives = new JsonObject();
-        alternatives.addProperty("type", "minecraft:alternatives");
-        JsonArray children = new JsonArray();
-        children.add(inactive);
-        children.add(full);
-        alternatives.add("children", children);
-
         JsonObject pool = new JsonObject();
         pool.addProperty("rolls", 1.0);
         pool.addProperty("bonus_rolls", 0.0);
         JsonArray entries = new JsonArray();
-        entries.add(alternatives);
+        entries.add(dropEntry(node, node.minCount(), node.maxCount()));
         pool.add("entries", entries);
 
         JsonObject table = new JsonObject();

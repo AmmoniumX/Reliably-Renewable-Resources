@@ -46,6 +46,7 @@ class EnglishLanguageProvider extends LanguageProvider {
         this.add("resourcenodes.configuration.scannerMarkerDuration", "Scanner Marker Duration");
         this.add("resourcenodes.configuration.scannerWaypointDistance", "Scanner Waypoint Distance");
         this.add("resourcenodes.configuration.scannerCooldown", "Scanner Cooldown");
+        this.add("resourcenodes.configuration.nodeDropMultiplier", "Node Drop Multiplier");
     }
 
     private static String variantPrefix(NodeVariant variant) {

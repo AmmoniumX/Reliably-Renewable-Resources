@@ -25,6 +25,10 @@ public final class ServerConfig {
             .comment("Cooldown, in seconds, between uses of the scanner tool.")
             .defineInRange("scannerCooldown", 10, 0, 600);
 
+    public static final ModConfigSpec.DoubleValue NODE_DROP_MULTIPLIER = BUILDER
+            .comment("Multiplies how many items every resource node drops when mined, applied after Fortune. Fractions are rounded up or down at random, so 1.5 drops 1.5 times as much on average.")
+            .defineInRange("nodeDropMultiplier", 3.0, 0.0, 16.0);
+
     static final ModConfigSpec SPEC = BUILDER.build();
 
     private ServerConfig() {

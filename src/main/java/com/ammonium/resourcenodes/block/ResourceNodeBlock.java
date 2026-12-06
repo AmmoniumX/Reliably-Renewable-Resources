@@ -1,6 +1,11 @@
 package com.ammonium.resourcenodes.block;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.jspecify.annotations.Nullable;
+
+import com.ammonium.resourcenodes.ServerConfig;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -28,21 +33,26 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
  * An ore node of a given {@link NodeType}, see {@link NodeState} for its states.
  * <p>
- * An {@link NodeState#INACTIVE inactive} node (placed by world generation) behaves like a tougher
- * ore: it takes {@value #INACTIVE_BREAK_TIME_MULTIPLIER} times as long to mine, drops extra loot and
- * is removed when broken.
+ * Inactive and full nodes are mined like any block of their type's {@link NodeType#hardness()}.
+ * <p>
+ * An {@link NodeState#INACTIVE inactive} node (placed by world generation) behaves like an ore: it
+ * drops the same loot as a full node and is removed when broken.
  * <p>
  * An activated node never disappears from the world. Mining a {@link NodeState#FULL full} node
  * drops its loot table and leaves the block in place as {@link NodeState#EMPTIED emptied}. An
  * emptied node is unbreakable for survival players, explosions, mobs and pistons, like bedrock,
- * and refills on its next random tick. Creative players can still remove any node entirely.
+ * and has a chance ({@link #REFILL_CHANCE}) to refill on each random tick. Creative players can
+ * still remove any node entirely.
  * <p>
  * Shift right-clicking a full node turns it back into an inactive one (see {@link #tryDeactivate}).
+ * <p>
+ * Everything a node drops is multiplied by the server's {@link ServerConfig#NODE_DROP_MULTIPLIER}.
  * <p>
  * A node placed by a player starts out full. While being mined (unless emptied), it gives off dust
  * particles in its type's color, like redstone ore.
@@ -56,12 +66,9 @@ public class ResourceNodeBlock extends Block {
 
     /** Same explosion resistance as bedrock. */
     private static final float EMPTIED_EXPLOSION_RESISTANCE = 3_600_000.0F;
-    /** An inactive node drops between this times the minimum and {@link #INACTIVE_MAX_DROP_MULTIPLIER} times the maximum of a full node. */
-    public static final float INACTIVE_MIN_DROP_MULTIPLIER = 2.0F;
-    public static final float INACTIVE_MAX_DROP_MULTIPLIER = 4.0F;
 
-    /** Inactive nodes take this many times longer to mine than full ones. */
-    private static final float INACTIVE_BREAK_TIME_MULTIPLIER = 4.0F;
+    /** Chance that an emptied node refills on each of its random ticks. */
+    private static final float REFILL_CHANCE = 1.0F / 3.0F;
     /** How many dust particles appear on each uncovered face of a node when it is activated or deactivated. */
     private static final int ACTIVATION_PARTICLES_PER_FACE = 6;
 
@@ -106,7 +113,7 @@ public class ResourceNodeBlock extends Block {
 
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (isEmptied(state)) {
+        if (isEmptied(state) && random.nextFloat() < REFILL_CHANCE) {
             level.setBlock(pos, state.setValue(NODE_STATE, NodeState.FULL), Block.UPDATE_ALL);
         }
     }
@@ -155,7 +162,7 @@ public class ResourceNodeBlock extends Block {
 
     /**
      * Sets an activated or deactivated node's new state, with a sound, a burst of the node's dust
-     * particles (see {@link NodeParticles}) and a chat message to the player.
+     * particles (see {@link NodeParticles}) and an action bar message to the player.
      */
     private static void setActivation(BlockState state, Level level, BlockPos pos, @Nullable Player player, NodeState newState,
             SoundEvent sound, String messageKey) {
@@ -168,18 +175,43 @@ public class ResourceNodeBlock extends Block {
             NodeParticles.forEachFacePoint(level, pos, level.getRandom(), ACTIVATION_PARTICLES_PER_FACE,
                     point -> serverLevel.sendParticles(dust, point.x, point.y, point.z, 1, 0.0, 0.0, 0.0, 0.0));
             if (player != null) {
-                player.sendSystemMessage(Component.translatable(messageKey, state.getBlock().getName()));
+                player.sendOverlayMessage(Component.translatable(messageKey, state.getBlock().getName()));
             }
         }
     }
 
     @Override
+    protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+        return multiplyDrops(super.getDrops(state, params), ServerConfig.NODE_DROP_MULTIPLIER.get(), params.getLevel().getRandom());
+    }
+
+    /**
+     * Multiplies the count of every drop. The fractional part of each new count becomes one more
+     * item with that chance, and counts above an item's stack size are split into several stacks.
+     */
+    private static List<ItemStack> multiplyDrops(List<ItemStack> drops, double multiplier, RandomSource random) {
+        if (multiplier == 1.0) {
+            return drops;
+        }
+        List<ItemStack> multiplied = new ArrayList<>();
+        for (ItemStack drop : drops) {
+            double exactCount = drop.getCount() * multiplier;
+            int count = (int) exactCount;
+            if (random.nextDouble() < exactCount - count) {
+                count++;
+            }
+            while (count > 0) {
+                int stackSize = Math.min(count, drop.getMaxStackSize());
+                multiplied.add(drop.copyWithCount(stackSize));
+                count -= stackSize;
+            }
+        }
+        return multiplied;
+    }
+
+    @Override
     protected float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
-        return switch (getNodeState(state)) {
-            case INACTIVE -> super.getDestroyProgress(state, player, level, pos) / INACTIVE_BREAK_TIME_MULTIPLIER;
-            case FULL -> super.getDestroyProgress(state, player, level, pos);
-            case EMPTIED -> 0.0F;
-        };
+        return isEmptied(state) ? 0.0F : super.getDestroyProgress(state, player, level, pos);
     }
 
     /**

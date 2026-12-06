@@ -12,7 +12,7 @@
       "type": "patchouli:spotlight",
       "item": "resourcenodes:iron_node",
       "title": "Inactive Nodes",
-      "text": "Every node found in the world starts out $(l)inactive$(). It works like a very tough ore: it takes much longer to mine, but drops extra loot.$(br2)Once broken, an inactive node is gone for good, unless it is $(l:basics/activating)activated$() first."
+      "text": "Every node found in the world starts out $(l)inactive$(). It works like a tough ore: it takes longer to mine than normal ore, and drops the same as an activated node.$(br2)Once broken, an inactive node is gone for good, unless it is $(l:basics/activating)activated$() first."
     },
     {
       "type": "patchouli:text",

@@ -5,23 +5,24 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 
-/** The stone a node is embedded in. Properties match the vanilla ores of the same stone. */
+/**
+ * The stone a node is embedded in. Its look and sound match the vanilla ores of the same stone,
+ * while its hardness comes from the {@link NodeType}.
+ */
 public enum NodeVariant {
-    STONE("", MapColor.STONE, SoundType.STONE, 3.0F),
-    DEEPSLATE("deepslate_", MapColor.DEEPSLATE, SoundType.DEEPSLATE, 4.5F);
+    STONE("", MapColor.STONE, SoundType.STONE),
+    DEEPSLATE("deepslate_", MapColor.DEEPSLATE, SoundType.DEEPSLATE);
 
     private static final float EXPLOSION_RESISTANCE = 3.0F;
 
     private final String prefix;
     private final MapColor mapColor;
     private final SoundType sound;
-    private final float hardness;
 
-    NodeVariant(String prefix, MapColor mapColor, SoundType sound, float hardness) {
+    NodeVariant(String prefix, MapColor mapColor, SoundType sound) {
         this.prefix = prefix;
         this.mapColor = mapColor;
         this.sound = sound;
-        this.hardness = hardness;
     }
 
     /** Prefix of every registry path in this variant, such as {@code deepslate_}. */
@@ -34,12 +35,13 @@ public enum NodeVariant {
         return this.prefix + type.getSerializedName() + "_node";
     }
 
-    public BlockBehaviour.Properties applyTo(BlockBehaviour.Properties properties) {
+    /** Sets up the block properties of the type's node in this variant. */
+    public BlockBehaviour.Properties applyTo(BlockBehaviour.Properties properties, NodeType type) {
         return properties
                 .mapColor(this.mapColor)
                 .instrument(NoteBlockInstrument.BASEDRUM)
                 .sound(this.sound)
                 .requiresCorrectToolForDrops()
-                .strength(this.hardness, EXPLOSION_RESISTANCE);
+                .strength(type.hardness(), EXPLOSION_RESISTANCE);
     }
 }

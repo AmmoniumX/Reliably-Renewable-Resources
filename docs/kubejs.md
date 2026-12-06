@@ -40,10 +40,11 @@ of the built-in types (`coal`, `iron`, `copper`, `gold`, `redstone`, `emerald`, 
 | Method | Required | Default | Meaning |
 |---|---|---|---|
 | `.color(0xRRGGBB)` | yes | | Color of the ore. Tints the default texture and colors the mining dust and scanner markers. |
-| `.drop(item)` / `.drop(item, min, max)` | yes | 1 to 1 | Item a full node drops, before Fortune. Inactive (world generated) nodes drop 2x the minimum to 4x the maximum, like the built-in nodes. |
+| `.drop(item)` / `.drop(item, min, max)` | yes | 1 to 1 | Item a node drops, before Fortune. Inactive (world generated) and full nodes drop the same. |
 | `.displayName(name)` | | name in title case | English name without "Deepslate" or "Node": `'Osmium'` gives "Osmium Node" and "Deepslate Osmium Node". |
 | `.fortune('ore' \| 'uniform')` | | `'ore'` | How Fortune adds drops: like iron or diamond ore, or like redstone. |
 | `.toolTier('none' \| 'stone' \| 'iron' \| 'diamond')` | | `'stone'` | Lowest pickaxe that can mine the node. |
+| `.hardness(value)` | | 50 (obsidian) | How hard the node is to mine, like a block's hardness (stone is 1.5). The same for both variants and for inactive and full nodes. |
 | `.texture(id)` | | tinted stone node | Texture of the stone node, such as `'kubejs:block/tin_node'` for `kubejs/assets/kubejs/textures/block/tin_node.png`. |
 | `.deepslateTexture(id)` | | tinted deepslate node | Texture of the deepslate node. |
 

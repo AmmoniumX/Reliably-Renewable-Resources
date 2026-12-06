@@ -14,7 +14,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 
 /**
- * Generated-data description of a {@link NodeType}. The drops and tool tiers match the vanilla ore.
+ * Generated-data description of a {@link NodeType}. A full node drops twice what the vanilla ore
+ * drops, and needs the same tool tier.
  *
  * @param displayName  English name, without the variant prefix or the "Node" suffix
  * @param drop         item dropped when the node is mined

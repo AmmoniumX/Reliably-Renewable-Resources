@@ -3,12 +3,9 @@ package com.ammonium.resourcenodes.datagen;
 import java.util.Set;
 
 import com.ammonium.resourcenodes.ResourceNodes;
-import com.ammonium.resourcenodes.block.NodeState;
 import com.ammonium.resourcenodes.block.NodeType;
 import com.ammonium.resourcenodes.block.NodeVariant;
-import com.ammonium.resourcenodes.block.ResourceNodeBlock;
 
-import net.minecraft.advancements.criterion.StatePropertiesPredicate;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -23,15 +20,13 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 /**
- * Loot tables for every node. A full node drops what the vanilla ore drops without Silk Touch.
- * An inactive node drops between {@link ResourceNodeBlock#INACTIVE_MIN_DROP_MULTIPLIER}x the minimum
- * and {@link ResourceNodeBlock#INACTIVE_MAX_DROP_MULTIPLIER}x the maximum of that. Fortune applies to both.
+ * Loot tables for every node. Inactive and full nodes both drop the counts in {@link NodeTypeData},
+ * with Fortune, and never the block itself.
  */
 class NodeLootSubProvider extends BlockLootSubProvider {
     NodeLootSubProvider(HolderLookup.Provider registries) {
@@ -49,25 +44,15 @@ class NodeLootSubProvider extends BlockLootSubProvider {
     }
 
     private LootTable.Builder createNodeDrops(Block block, NodeTypeData data) {
-        LootPoolSingletonContainer.Builder<?> inactive = this.dropEntry(block, data,
-                data.minCount() * ResourceNodeBlock.INACTIVE_MIN_DROP_MULTIPLIER, data.maxCount() * ResourceNodeBlock.INACTIVE_MAX_DROP_MULTIPLIER);
-        inactive.when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
-                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(ResourceNodeBlock.NODE_STATE, NodeState.INACTIVE)));
-        LootPoolSingletonContainer.Builder<?> full = this.dropEntry(block, data, data.minCount(), data.maxCount());
-
-        return LootTable.lootTable().withPool(LootPool.lootPool()
-                .setRolls(ConstantValue.exactly(1.0F))
-                .add(inactive.otherwise(full)));
-    }
-
-    private LootPoolSingletonContainer.Builder<?> dropEntry(Block block, NodeTypeData data, float min, float max) {
         Holder<Enchantment> fortune = this.registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
         LootPoolSingletonContainer.Builder<?> entry = LootItem.lootTableItem(data.drop());
-        if (min != 1.0F || max != 1.0F) {
-            entry.apply(SetItemCountFunction.setCount(UniformGenerator.between(min, max)));
+        if (data.minCount() != 1.0F || data.maxCount() != 1.0F) {
+            entry.apply(SetItemCountFunction.setCount(UniformGenerator.between(data.minCount(), data.maxCount())));
         }
         entry.apply(data.uniformBonus() ? ApplyBonusCount.addUniformBonusCount(fortune) : ApplyBonusCount.addOreBonusCount(fortune));
-        return this.applyExplosionDecay(block, entry);
+        return LootTable.lootTable().withPool(LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .add(this.applyExplosionDecay(block, entry)));
     }
 
     @Override

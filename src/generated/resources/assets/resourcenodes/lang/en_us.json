@@ -28,6 +28,7 @@
   "resourcenodes.configuration.logDirtBlock": "Log Dirt Block",
   "resourcenodes.configuration.magicNumber": "Magic Number",
   "resourcenodes.configuration.magicNumberIntroduction": "Magic Number Text",
+  "resourcenodes.configuration.nodeDropMultiplier": "Node Drop Multiplier",
   "resourcenodes.configuration.scannerCooldown": "Scanner Cooldown",
   "resourcenodes.configuration.scannerMarkerDuration": "Scanner Marker Duration",
   "resourcenodes.configuration.scannerRadius": "Scanner Radius",

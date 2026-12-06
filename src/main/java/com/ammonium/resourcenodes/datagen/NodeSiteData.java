@@ -23,14 +23,14 @@ import net.minecraft.world.level.biome.Biome;
  */
 record NodeSiteData(int rarity, int minY, int maxY, IntProvider nodeCount, TagKey<Biome> biomes) {
     private static final Map<NodeType, NodeSiteData> DATA = Map.of(
-            NodeType.COAL, new NodeSiteData(24, 0, 128, UniformInt.of(4, 7), BiomeTags.IS_OVERWORLD),
-            NodeType.IRON, new NodeSiteData(32, -24, 56, UniformInt.of(4, 7), BiomeTags.IS_OVERWORLD),
-            NodeType.COPPER, new NodeSiteData(32, -16, 112, UniformInt.of(4, 7), BiomeTags.IS_OVERWORLD),
-            NodeType.GOLD, new NodeSiteData(32, -58, 32, UniformInt.of(3, 5), BiomeTags.IS_OVERWORLD),
-            NodeType.REDSTONE, new NodeSiteData(32, -58, 16, UniformInt.of(3, 6), BiomeTags.IS_OVERWORLD),
-            NodeType.EMERALD, new NodeSiteData(32, -16, 128, UniformInt.of(2, 4), BiomeTags.IS_MOUNTAIN),
-            NodeType.LAPIS, new NodeSiteData(32, -32, 32, UniformInt.of(3, 5), BiomeTags.IS_OVERWORLD),
-            NodeType.DIAMOND, new NodeSiteData(40, -58, 16, UniformInt.of(2, 4), BiomeTags.IS_OVERWORLD));
+            NodeType.COAL, new NodeSiteData(24, 0, 128, UniformInt.of(8, 14), BiomeTags.IS_OVERWORLD),
+            NodeType.IRON, new NodeSiteData(32, -24, 56, UniformInt.of(8, 14), BiomeTags.IS_OVERWORLD),
+            NodeType.COPPER, new NodeSiteData(32, -16, 112, UniformInt.of(8, 14), BiomeTags.IS_OVERWORLD),
+            NodeType.GOLD, new NodeSiteData(32, -58, 32, UniformInt.of(6, 10), BiomeTags.IS_OVERWORLD),
+            NodeType.REDSTONE, new NodeSiteData(32, -58, 16, UniformInt.of(6, 12), BiomeTags.IS_OVERWORLD),
+            NodeType.EMERALD, new NodeSiteData(32, -16, 128, UniformInt.of(4, 8), BiomeTags.IS_MOUNTAIN),
+            NodeType.LAPIS, new NodeSiteData(32, -32, 32, UniformInt.of(6, 10), BiomeTags.IS_OVERWORLD),
+            NodeType.DIAMOND, new NodeSiteData(40, -58, 16, UniformInt.of(4, 8), BiomeTags.IS_OVERWORLD));
 
     /** The pocket settings of a built-in type. */
     static NodeSiteData of(NodeType type) {

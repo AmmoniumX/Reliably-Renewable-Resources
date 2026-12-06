@@ -3,8 +3,8 @@
   "config": {
     "node_count": {
       "type": "minecraft:uniform",
-      "max_inclusive": 7,
-      "min_inclusive": 4
+      "max_inclusive": 14,
+      "min_inclusive": 8
     },
     "node_type": "coal"
   }

@@ -35,6 +35,7 @@ public class NodeBuilder {
     private @Nullable Identifier drop;
     private float minCount = 1.0F;
     private float maxCount = 1.0F;
+    private float hardness = NodeType.DEFAULT_HARDNESS;
     private boolean uniformBonus;
     private @Nullable TagKey<Block> toolTier = NodeTags.ADDED_NEEDS_STONE_TOOL;
     private final Map<NodeVariant, Identifier> textures = new EnumMap<>(NodeVariant.class);
@@ -65,9 +66,8 @@ public class NodeBuilder {
     }
 
     /**
-     * Required. The item a full node drops, between {@code min} and {@code max} at a time before
-     * Fortune. Inactive (world generated) nodes drop 2x the minimum to 4x the maximum, as the
-     * built-in nodes do.
+     * Required. The item a node drops, between {@code min} and {@code max} at a time before
+     * Fortune. Inactive (world generated) and full nodes drop the same.
      */
     public NodeBuilder drop(String item, double min, double max) {
         if (min < 0 || max < min) {
@@ -101,6 +101,15 @@ public class NodeBuilder {
         return this;
     }
 
+    /** How hard the node is to mine, like a block's hardness (stone is 1.5). Defaults to obsidian's, like the built-in nodes. */
+    public NodeBuilder hardness(double hardness) {
+        if (hardness < 0) {
+            throw new IllegalArgumentException("Node hardness can't be negative, got " + hardness);
+        }
+        this.hardness = (float) hardness;
+        return this;
+    }
+
     /**
      * The texture of the stone node, such as {@code 'kubejs:block/osmium_node'} (the file
      * {@code kubejs/assets/kubejs/textures/block/osmium_node.png}). Without one, the node uses the
@@ -129,7 +138,7 @@ public class NodeBuilder {
         if (this.drop == null) {
             throw new IllegalArgumentException("Node '" + this.name + "' has no drop: call .drop('modid:item')");
         }
-        NodeType type = NodeType.register(this.name, this.color);
+        NodeType type = NodeType.register(this.name, this.color, this.hardness);
         return new AddedNode(type, this.displayName, this.drop, this.minCount, this.maxCount, this.uniformBonus, this.toolTier, Map.copyOf(this.textures));
     }
 

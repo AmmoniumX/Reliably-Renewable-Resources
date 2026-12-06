@@ -18,10 +18,10 @@ import net.minecraft.util.valueproviders.UniformInt;
  */
 record NodeBoulderData(int rarity, IntProvider nodeCount) {
     private static final Map<NodeType, NodeBoulderData> DATA = Map.of(
-            NodeType.COAL, new NodeBoulderData(64, UniformInt.of(4, 7)),
-            NodeType.IRON, new NodeBoulderData(96, UniformInt.of(4, 7)),
-            NodeType.COPPER, new NodeBoulderData(96, UniformInt.of(4, 7)),
-            NodeType.GOLD, new NodeBoulderData(160, UniformInt.of(3, 5)));
+            NodeType.COAL, new NodeBoulderData(64, UniformInt.of(8, 14)),
+            NodeType.IRON, new NodeBoulderData(96, UniformInt.of(8, 14)),
+            NodeType.COPPER, new NodeBoulderData(96, UniformInt.of(8, 14)),
+            NodeType.GOLD, new NodeBoulderData(160, UniformInt.of(6, 10)));
 
     /** The built-in type's boulder settings, or empty if the type has no boulders. */
     static Optional<NodeBoulderData> of(NodeType type) {

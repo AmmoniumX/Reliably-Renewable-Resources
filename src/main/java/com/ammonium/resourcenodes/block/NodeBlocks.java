@@ -30,7 +30,7 @@ public final class NodeBlocks {
             Map<NodeVariant, DeferredBlock<ResourceNodeBlock>> variants = new EnumMap<>(NodeVariant.class);
             for (NodeVariant variant : NodeVariant.values()) {
                 String id = variant.blockId(type);
-                DeferredBlock<ResourceNodeBlock> block = blockRegister.registerBlock(id, p -> new ResourceNodeBlock(type, p), variant::applyTo);
+                DeferredBlock<ResourceNodeBlock> block = blockRegister.registerBlock(id, p -> new ResourceNodeBlock(type, p), p -> variant.applyTo(p, type));
                 variants.put(variant, block);
                 nodes.allBlocks.add(block);
                 nodes.allItems.add(itemRegister.registerSimpleBlockItem(id, block));
