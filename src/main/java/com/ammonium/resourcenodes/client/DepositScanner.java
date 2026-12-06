@@ -54,7 +54,7 @@ public final class DepositScanner {
         for (Deposit deposit : deposits) {
             DepositMarkers.mark(deposit, duration);
         }
-        String key = deposits.size() == 1 ? "message.resourcenodes.scanner_tool.found_one" : "message.resourcenodes.scanner_tool.found";
+        String key = deposits.size() == 1 ? "message.reliablyrenewable.scanner_tool.found_one" : "message.reliablyrenewable.scanner_tool.found";
         minecraft.gui.setOverlayMessage(Component.translatable(key, deposits.size(), radius), false);
     }
 

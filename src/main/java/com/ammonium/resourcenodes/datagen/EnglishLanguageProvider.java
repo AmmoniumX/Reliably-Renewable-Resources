@@ -24,31 +24,31 @@ class EnglishLanguageProvider extends LanguageProvider {
 
         this.add(ResourceNodes.NODE_ACTIVATOR.get(), "Node Activator");
         this.add(ResourceNodes.SCANNER_TOOL.get(), "Scanner Tool");
-        this.add("message.resourcenodes.scanner_tool.found_one", "Found %s deposit within %s blocks");
-        this.add("message.resourcenodes.scanner_tool.found", "Found %s deposits within %s blocks");
-        this.add("message.resourcenodes.node.activated", "%s activated");
-        this.add("message.resourcenodes.node.deactivated", "%s deactivated");
-        this.add("message.resourcenodes.node.cannot_deactivate_emptied", "An emptied node can't be deactivated until it refills");
-        this.add("advancements.resourcenodes.look_at_node.title", "Resource Nodes");
-        this.add("advancements.resourcenodes.look_at_node.description", "Find a resource node, a renewable source of ore");
-        this.add("book.resourcenodes.field_guide.name", "Resource Nodes Field Guide");
-        this.add("book.resourcenodes.field_guide.landing", "A guide to $(item)Resource Nodes$(): renewable ore deposits that can be mined again and again once activated.");
+        this.add("message.reliablyrenewable.scanner_tool.found_one", "Found %s deposit within %s blocks");
+        this.add("message.reliablyrenewable.scanner_tool.found", "Found %s deposits within %s blocks");
+        this.add("message.reliablyrenewable.node.activated", "%s activated");
+        this.add("message.reliablyrenewable.node.deactivated", "%s deactivated");
+        this.add("message.reliablyrenewable.node.cannot_deactivate_emptied", "An emptied node can't be deactivated until it refills");
+        this.add("advancements.reliablyrenewable.look_at_node.title", "Resource Nodes");
+        this.add("advancements.reliablyrenewable.look_at_node.description", "Find a resource node, a renewable source of ore");
+        this.add("book.reliablyrenewable.field_guide.name", "Resource Nodes Field Guide");
+        this.add("book.reliablyrenewable.field_guide.landing", "A guide to $(item)Resource Nodes$(): renewable ore deposits that can be mined again and again once activated.");
 
-        this.add("resourcenodes.configuration.title", "Resource Nodes Configs");
-        this.add("resourcenodes.configuration.section.resourcenodes.common.toml", "Resource Nodes Configs");
-        this.add("resourcenodes.configuration.section.resourcenodes.common.toml.title", "Resource Nodes Configs");
-        this.add("resourcenodes.configuration.items", "Item List");
-        this.add("resourcenodes.configuration.logDirtBlock", "Log Dirt Block");
-        this.add("resourcenodes.configuration.magicNumberIntroduction", "Magic Number Text");
-        this.add("resourcenodes.configuration.magicNumber", "Magic Number");
+        this.add("reliablyrenewable.configuration.title", "Reliably Renewable Resources Configs");
+        this.add("reliablyrenewable.configuration.section.reliablyrenewable.common.toml", "Reliably Renewable Resources Configs");
+        this.add("reliablyrenewable.configuration.section.reliablyrenewable.common.toml.title", "Reliably Renewable Resources Configs");
+        this.add("reliablyrenewable.configuration.items", "Item List");
+        this.add("reliablyrenewable.configuration.logDirtBlock", "Log Dirt Block");
+        this.add("reliablyrenewable.configuration.magicNumberIntroduction", "Magic Number Text");
+        this.add("reliablyrenewable.configuration.magicNumber", "Magic Number");
 
-        this.add("resourcenodes.configuration.section.resourcenodes.server.toml", "Resource Nodes Server Configs");
-        this.add("resourcenodes.configuration.section.resourcenodes.server.toml.title", "Resource Nodes Server Configs");
-        this.add("resourcenodes.configuration.scannerRadius", "Scanner Radius");
-        this.add("resourcenodes.configuration.scannerMarkerDuration", "Scanner Marker Duration");
-        this.add("resourcenodes.configuration.scannerWaypointDistance", "Scanner Waypoint Distance");
-        this.add("resourcenodes.configuration.scannerCooldown", "Scanner Cooldown");
-        this.add("resourcenodes.configuration.nodeDropMultiplier", "Node Drop Multiplier");
+        this.add("reliablyrenewable.configuration.section.reliablyrenewable.server.toml", "Reliably Renewable Resources Server Configs");
+        this.add("reliablyrenewable.configuration.section.reliablyrenewable.server.toml.title", "Reliably Renewable Resources Server Configs");
+        this.add("reliablyrenewable.configuration.scannerRadius", "Scanner Radius");
+        this.add("reliablyrenewable.configuration.scannerMarkerDuration", "Scanner Marker Duration");
+        this.add("reliablyrenewable.configuration.scannerWaypointDistance", "Scanner Waypoint Distance");
+        this.add("reliablyrenewable.configuration.scannerCooldown", "Scanner Cooldown");
+        this.add("reliablyrenewable.configuration.nodeDropMultiplier", "Node Drop Multiplier");
     }
 
     private static String variantPrefix(NodeVariant variant) {

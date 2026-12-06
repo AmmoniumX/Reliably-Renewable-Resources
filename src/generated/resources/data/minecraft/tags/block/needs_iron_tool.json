@@ -1,15 +1,15 @@
 {
   "values": [
-    "resourcenodes:gold_node",
-    "resourcenodes:deepslate_gold_node",
-    "resourcenodes:redstone_node",
-    "resourcenodes:deepslate_redstone_node",
-    "resourcenodes:emerald_node",
-    "resourcenodes:deepslate_emerald_node",
-    "resourcenodes:diamond_node",
-    "resourcenodes:deepslate_diamond_node",
+    "reliablyrenewable:gold_node",
+    "reliablyrenewable:deepslate_gold_node",
+    "reliablyrenewable:redstone_node",
+    "reliablyrenewable:deepslate_redstone_node",
+    "reliablyrenewable:emerald_node",
+    "reliablyrenewable:deepslate_emerald_node",
+    "reliablyrenewable:diamond_node",
+    "reliablyrenewable:deepslate_diamond_node",
     {
-      "id": "#resourcenodes:added_nodes/needs_iron_tool",
+      "id": "#reliablyrenewable:added_nodes/needs_iron_tool",
       "required": false
     }
   ]

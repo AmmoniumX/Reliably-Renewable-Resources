@@ -1,9 +1,0 @@
-{
-  "name": "book.resourcenodes.field_guide.name",
-  "landing_text": "book.resourcenodes.field_guide.landing",
-  "model": "patchouli:book_brown",
-  "book_texture": "patchouli:textures/gui/book_brown.png",
-  "creative_tab": "minecraft:tools_and_utilities",
-  "use_resource_pack": true,
-  "version": 1
-}

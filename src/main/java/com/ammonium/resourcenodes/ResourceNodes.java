@@ -40,14 +40,14 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 @Mod(ResourceNodes.MODID)
 public class ResourceNodes {
     // Define mod id in a common place for everything to reference
-    public static final String MODID = "resourcenodes";
+    public static final String MODID = "reliablyrenewable";
     // Directly reference a slf4j logger
     public static final Logger LOGGER = LogUtils.getLogger();
-    // Create a Deferred Register to hold Blocks which will all be registered under the "resourcenodes" namespace
+    // Create a Deferred Register to hold Blocks which will all be registered under the "reliablyrenewable" namespace
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
-    // Create a Deferred Register to hold Items which will all be registered under the "resourcenodes" namespace
+    // Create a Deferred Register to hold Items which will all be registered under the "reliablyrenewable" namespace
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
-    // Create a Deferred Register to hold world generation Features which will all be registered under the "resourcenodes" namespace
+    // Create a Deferred Register to hold world generation Features which will all be registered under the "reliablyrenewable" namespace
     public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, MODID);
 
     // Ore nodes: drop the vanilla ore's loot, then stay in the world as unbreakable emptied nodes until they refill.

@@ -1,13 +1,13 @@
 {
   "values": [
-    "resourcenodes:iron_node",
-    "resourcenodes:deepslate_iron_node",
-    "resourcenodes:copper_node",
-    "resourcenodes:deepslate_copper_node",
-    "resourcenodes:lapis_node",
-    "resourcenodes:deepslate_lapis_node",
+    "reliablyrenewable:iron_node",
+    "reliablyrenewable:deepslate_iron_node",
+    "reliablyrenewable:copper_node",
+    "reliablyrenewable:deepslate_copper_node",
+    "reliablyrenewable:lapis_node",
+    "reliablyrenewable:deepslate_lapis_node",
     {
-      "id": "#resourcenodes:added_nodes/needs_stone_tool",
+      "id": "#reliablyrenewable:added_nodes/needs_stone_tool",
       "required": false
     }
   ]

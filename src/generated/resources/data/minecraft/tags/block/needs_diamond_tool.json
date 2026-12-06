@@ -1,7 +1,7 @@
 {
   "values": [
     {
-      "id": "#resourcenodes:added_nodes/needs_diamond_tool",
+      "id": "#reliablyrenewable:added_nodes/needs_diamond_tool",
       "required": false
     }
   ]

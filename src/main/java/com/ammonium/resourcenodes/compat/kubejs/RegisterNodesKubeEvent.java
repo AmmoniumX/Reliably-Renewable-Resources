@@ -26,7 +26,7 @@ public class RegisterNodesKubeEvent implements KubeEvent {
 
     /**
      * Starts a new node type. The name may only use a-z, 0-9 and _, and becomes part of the block
-     * ids: {@code 'osmium'} adds {@code resourcenodes:osmium_node} and {@code resourcenodes:deepslate_osmium_node}.
+     * ids: {@code 'osmium'} adds {@code reliablyrenewable:osmium_node} and {@code reliablyrenewable:deepslate_osmium_node}.
      */
     public NodeBuilder create(String name) {
         if (!NodeType.isValidName(name)) {

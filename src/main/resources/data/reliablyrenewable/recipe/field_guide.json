@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:raw_iron",
+    "minecraft:raw_iron"
+  ],
+  "result": {
+    "id": "patchouli:guide_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {"patchouli:book": "reliablyrenewable:field_guide"}
+    }
+  }
+}

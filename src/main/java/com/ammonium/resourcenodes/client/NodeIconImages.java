@@ -10,14 +10,14 @@ import javax.imageio.ImageIO;
 
 /**
  * Paints the locator bar icons of a node type from the templates in
- * {@code assets/resourcenodes/templates/locator_bar_dot/node_<size>.png}. Used by datagen for the
+ * {@code assets/reliablyrenewable/templates/locator_bar_dot/node_<size>.png}. Used by datagen for the
  * built-in types and at runtime for types added by KubeJS scripts.
  * <p>
  * In a template, pure green pixels (no red or blue) mark the ore patches: each becomes the type's
  * color, darkened by how far its green is below full brightness. Every other pixel is copied as-is.
  */
 public final class NodeIconImages {
-    private static final String TEMPLATE_PATH = "/assets/resourcenodes/templates/locator_bar_dot/node_%d.png";
+    private static final String TEMPLATE_PATH = "/assets/reliablyrenewable/templates/locator_bar_dot/node_%d.png";
 
     private NodeIconImages() {
     }

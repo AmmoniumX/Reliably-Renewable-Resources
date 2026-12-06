@@ -1,0 +1,10 @@
+{
+  "far_distance": 128,
+  "near_distance": 24,
+  "sprites": [
+    "reliablyrenewable:diamond_node_0",
+    "reliablyrenewable:diamond_node_1",
+    "reliablyrenewable:diamond_node_2",
+    "reliablyrenewable:diamond_node_3"
+  ]
+}

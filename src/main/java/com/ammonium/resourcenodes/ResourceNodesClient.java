@@ -57,7 +57,7 @@ public class ResourceNodesClient {
     }
 
     /**
-     * Added node types without their own texture use the {@code resourcenodes:block/tinted_node}
+     * Added node types without their own texture use the {@code reliablyrenewable:block/tinted_node}
      * model, whose ore overlay (tint index 0) takes the type's color. Built-in models have no tinted
      * faces, so they are left alone.
      */

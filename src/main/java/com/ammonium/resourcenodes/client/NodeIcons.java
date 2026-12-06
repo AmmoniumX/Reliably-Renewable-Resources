@@ -23,12 +23,12 @@ public final class NodeIcons {
     private NodeIcons() {
     }
 
-    /** The waypoint style of the type's markers, such as {@code resourcenodes:iron_node}. */
+    /** The waypoint style of the type's markers, such as {@code reliablyrenewable:iron_node}. */
     public static ResourceKey<WaypointStyleAsset> style(NodeType type) {
         return ResourceKey.create(WaypointStyleAssets.ROOT_ID, Identifier.fromNamespaceAndPath(ResourceNodes.MODID, type.getSerializedName() + "_node"));
     }
 
-    /** The sprite name, as listed in a waypoint style, of one icon size, such as {@code resourcenodes:iron_node_0}. */
+    /** The sprite name, as listed in a waypoint style, of one icon size, such as {@code reliablyrenewable:iron_node_0}. */
     public static Identifier sprite(NodeType type, int size) {
         return Identifier.fromNamespaceAndPath(ResourceNodes.MODID, type.getSerializedName() + "_node_" + size);
     }

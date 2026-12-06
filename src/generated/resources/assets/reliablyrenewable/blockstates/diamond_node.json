@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "node_state=emptied": {
+      "model": "reliablyrenewable:block/empty_node"
+    },
+    "node_state=full": {
+      "model": "reliablyrenewable:block/diamond_node"
+    },
+    "node_state=inactive": {
+      "model": "reliablyrenewable:block/diamond_node"
+    }
+  }
+}

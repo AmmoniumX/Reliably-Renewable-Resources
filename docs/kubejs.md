@@ -33,8 +33,8 @@ ResourceNodesEvents.registerNodes(event => {
 })
 ```
 
-`event.create(name)` adds two blocks with items, `resourcenodes:<name>_node` and
-`resourcenodes:deepslate_<name>_node`. The name may only use `a-z`, `0-9` and `_`, and can't be one
+`event.create(name)` adds two blocks with items, `reliablyrenewable:<name>_node` and
+`reliablyrenewable:deepslate_<name>_node`. The name may only use `a-z`, `0-9` and `_`, and can't be one
 of the built-in types (`coal`, `iron`, `copper`, `gold`, `redstone`, `emerald`, `lapis`, `diamond`).
 
 | Method | Required | Default | Meaning |
@@ -56,7 +56,7 @@ startup script error in `logs/kubejs/startup.log`. Like any KubeJS startup error
 game from loading until the script is fixed. A drop item that doesn't exist is reported in
 `logs/kubejs/server.log`, and the node then drops nothing.
 
-The generated loot tables (`resourcenodes:blocks/<block id>`) can be replaced like any other, for
+The generated loot tables (`reliablyrenewable:blocks/<block id>`) can be replaced like any other, for
 example with a data pack or KubeJS loot events.
 
 ## Deposits
@@ -109,10 +109,10 @@ world (`/reload` is not enough). Existing chunks keep the nodes they already hav
   scripts. The new types are added after the built-in ones.
 - The blocks' models, block states, item models, scanner icons and English names are generated
   into KubeJS's client resources. Their loot tables and tool tags go into KubeJS's server data: the
-  tags `resourcenodes:added_nodes/mineable/pickaxe` and `resourcenodes:added_nodes/needs_<tier>_tool`,
+  tags `reliablyrenewable:added_nodes/mineable/pickaxe` and `reliablyrenewable:added_nodes/needs_<tier>_tool`,
   which the vanilla tool tags include.
 - `deposits` runs each time the server loads its data. Each deposit becomes the same configured
   feature, placed feature and NeoForge biome modifier as a built-in deposit
-  (`resourcenodes:<type>_node_pocket` or `resourcenodes:<type>_node_boulder`). KubeJS's data loads
+  (`reliablyrenewable:<type>_node_pocket` or `reliablyrenewable:<type>_node_boulder`). KubeJS's data loads
   after mod data, so these replace built-in entries of the same name. Removing a deposit replaces its
   biome modifier with one that adds no features to no biomes.

@@ -20,10 +20,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /**
  * The mod's advancement triggers, and the server-side checks that fire them.
  * <p>
- * {@code resourcenodes:look_at_node} fires when a player aims at a node within reach. The game
+ * {@code reliablyrenewable:look_at_node} fires when a player aims at a node within reach. The game
  * has no event for what a player is looking at, so every {@value #LOOK_CHECK_INTERVAL} ticks the
  * server traces the player's view, for players who don't have the
- * {@code resourcenodes:look_at_node} advancement yet.
+ * {@code reliablyrenewable:look_at_node} advancement yet.
  */
 @EventBusSubscriber(modid = ResourceNodes.MODID)
 public final class NodeAdvancements {

@@ -136,12 +136,12 @@ public class ResourceNodeBlock extends Block {
             }
             case EMPTIED -> {
                 if (!level.isClientSide()) {
-                    player.sendOverlayMessage(Component.translatable("message.resourcenodes.node.cannot_deactivate_emptied"));
+                    player.sendOverlayMessage(Component.translatable("message.reliablyrenewable.node.cannot_deactivate_emptied"));
                 }
                 return InteractionResult.FAIL;
             }
             case FULL -> {
-                setActivation(state, level, pos, player, NodeState.INACTIVE, SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), "message.resourcenodes.node.deactivated");
+                setActivation(state, level, pos, player, NodeState.INACTIVE, SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), "message.reliablyrenewable.node.deactivated");
                 return InteractionResult.SUCCESS;
             }
         }
@@ -156,7 +156,7 @@ public class ResourceNodeBlock extends Block {
         if (isActive(state)) {
             return InteractionResult.PASS;
         }
-        setActivation(state, level, pos, player, NodeState.FULL, SoundEvents.RESPAWN_ANCHOR_CHARGE, "message.resourcenodes.node.activated");
+        setActivation(state, level, pos, player, NodeState.FULL, SoundEvents.RESPAWN_ANCHOR_CHARGE, "message.reliablyrenewable.node.activated");
         return InteractionResult.SUCCESS;
     }
 

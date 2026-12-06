@@ -1,0 +1,27 @@
+{
+  "name": "What are Nodes?",
+  "icon": "reliablyrenewable:iron_node",
+  "category": "reliablyrenewable:basics",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(item)Resource Nodes$() are special ore blocks that can be mined again and again. There is a node for every vanilla ore, in both stone and deepslate.$(br2)A node is always in one of three states: $(l)inactive$(), $(l)full$() or $(l)emptied$()."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "reliablyrenewable:iron_node",
+      "title": "Inactive Nodes",
+      "text": "Every node found in the world starts out $(l)inactive$(). It works like a tough ore: it takes longer to mine than normal ore, and drops the same as an activated node.$(br2)Once broken, an inactive node is gone for good, unless it is $(l:basics/activating)activated$() first."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Full and Emptied",
+      "text": "An $(l:basics/activating)activated$() node is $(l)full$(). Mining it drops its ore, but the block stays in place as an $(l)emptied$() node.$(br2)Emptied nodes can't be broken, not even by explosions or pistons. After a while, an emptied node refills by itself and can be mined again."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A node you place yourself is always full.$(br2)Nodes never drop experience, and an emptied node gives nothing until it refills."
+    }
+  ]
+}

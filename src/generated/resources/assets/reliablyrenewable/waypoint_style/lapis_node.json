@@ -1,0 +1,10 @@
+{
+  "far_distance": 128,
+  "near_distance": 24,
+  "sprites": [
+    "reliablyrenewable:lapis_node_0",
+    "reliablyrenewable:lapis_node_1",
+    "reliablyrenewable:lapis_node_2",
+    "reliablyrenewable:lapis_node_3"
+  ]
+}

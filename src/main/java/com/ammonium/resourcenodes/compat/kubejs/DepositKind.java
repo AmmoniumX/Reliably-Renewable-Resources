@@ -7,7 +7,7 @@ import net.minecraft.resources.Identifier;
 
 /**
  * The two kinds of node deposit. Their world generation entries use the same names as the
- * built-in ones ({@code resourcenodes:<type>_node_pocket} and {@code resourcenodes:<type>_node_boulder}),
+ * built-in ones ({@code reliablyrenewable:<type>_node_pocket} and {@code reliablyrenewable:<type>_node_boulder}),
  * so generating an entry for a built-in type replaces it.
  */
 enum DepositKind {
